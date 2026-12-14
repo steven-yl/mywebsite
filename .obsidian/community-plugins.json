@@ -1,11 +1,9 @@
 [
-  "convert-katex-to-mathjax",
   "file-ignore",
   "obsidian-git",
   "templater-obsidian",
   "obsidian-excalidraw-plugin",
   "dataview",
-  "realclaudian",
   "table-editor-obsidian",
   "obsidian-icon-folder",
   "obsidian-markmind",

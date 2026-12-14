@@ -1,3 +1,22 @@
+---
+title: "bard 技术文档索引"
+subtitle: ""
+date: 2026-09-16T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "bard（PyTorch 刚体动力学库）技术文档索引。"
+summary: "bard（PyTorch 刚体动力学库）技术文档索引。"
+tags: [bard, PyTorch, robots]
+categories: [docs bard]
+series: [bard-docs]
+weight: 0
+series_weight: 0
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # bard 技术文档索引
 
 **bard**（Batched Articulated Robot Dynamics）是面向批处理与自动微分的 PyTorch 原生刚体动力学库。本文档体系从总体架构到局部实现，覆盖算法原理、空间代数、API、URDF 解析、性能优化与验证。
@@ -38,3 +57,23 @@
 ## 与现有 Sphinx 文档的关系
 
 `docs/source/` 下的 Sphinx 文档（`installation` / `quickstart` / `api` / `changelog`）面向用户速查与 API autodoc。本目录 Markdown 技术文档在其之上做**原理补全、公式推导、模块级全量解读**，二者互补：日常查函数签名用 Sphinx；理解「为什么这样实现」用本文档。
+
+
+---
+
+## Obsidian 双链索引
+
+> 供 Obsidian 图谱与反向链接；上方 Markdown 相对链保留（Hugo/GitHub 可读）。
+
+| 笔记 |
+|------|
+| [[01_overview]] |
+| [[02_spatial_algebra]] |
+| [[03_model_data_api]] |
+| [[04_kinematics]] |
+| [[05_dynamics]] |
+| [[06_structures_transforms]] |
+| [[06b_transforms]] |
+| [[07_urdf_parsing]] |
+| [[08_performance_autograd]] |
+| [[09_examples_testing]] |

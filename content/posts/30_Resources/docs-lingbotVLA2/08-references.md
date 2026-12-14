@@ -152,9 +152,9 @@ python scripts/download_hf_data.py   # 训练数据（若需要）
 | 训练系统 | [docs/05-training-system.md](./05-training-system.md) |
 | 推理部署 | [docs/06-inference-deployment.md](./06-inference-deployment.md) |
 | 配置参考 | [docs/07-configuration.md](./07-configuration.md) |
-| 配置字段表 | [docs/config/lingbotvla_config_doc.md](./config/lingbotvla_config_doc.md) |
-| 训练配置指南 | [configs/vla/Training_Config.md](../configs/vla/Training_Config.md) |
-| 自定义数据 | [lingbotvla/data/vla_data/README.md](../lingbotvla/data/vla_data/README.md) |
+| 配置字段表 | `config/lingbotvla_config_doc.md` |
+| 训练配置指南 | `configs/vla/Training_Config.md` |
+| 自定义数据 | `lingbotvla/data/vla_data/README.md` |
 
 ---
 

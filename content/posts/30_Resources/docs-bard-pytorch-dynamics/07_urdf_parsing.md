@@ -1,3 +1,22 @@
+---
+title: "7. URDF 解析与模型构建"
+subtitle: ""
+date: 2026-09-16T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "bard 的 URDF 解析与模型构建。"
+summary: "bard 的 URDF 解析与模型构建。"
+tags: [bard, PyTorch, robots]
+categories: [docs bard]
+series: [bard-docs]
+weight: 7
+series_weight: 7
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 7. URDF 解析与模型构建
 
 ---
@@ -127,7 +146,7 @@ URDF 的 `floating` / `planar` / `unknown` **不会**映射进 bard `Joint.TYPES
 2. 原 URDF 根树成为其唯一子树
 3. `Chain(..., floating_base=True)` → `nq=7+n_joints`, `nv=6+n_joints`
 
-**注意**：6-DoF 基座 **不是** URDF 关节，而是广义坐标前缀；虚拟根关节在拓扑上是 fixed，运动由 \(q[:7],v[:6]\) 注入（见 Model 中 `urdf_root_idx` 等）。
+**注意**：6-DoF 基座 **不是** URDF 关节，而是广义坐标前缀；虚拟根关节在拓扑上是 fixed，运动由 $q[:7],v[:6]$ 注入（见 Model 中 `urdf_root_idx` 等）。
 
 示意图：
 

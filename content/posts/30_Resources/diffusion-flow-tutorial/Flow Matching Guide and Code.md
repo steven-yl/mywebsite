@@ -114,17 +114,17 @@ FM 的本质是**生成建模**：给定来自目标分布$q$的训练样本（�
 
 ##### （3）流$\psi_t$：样本变换的“执行器”
 - **定义**：由速度场$u_t$诱导的时间依赖变换$\psi: [0,1] \times \mathbb{R}^d \to \mathbb{R}^d$，满足以下 ODE：
- $
+ $$
   \frac{d}{dt} \psi_t(x) = u_t\left(\psi_t(x)\right), \quad \psi_0(x) = x
- $
+ $$
   - 初始条件$\psi_0(x) = x$：$t=0$时，样本未发生变换；
   - 核心逻辑：样本$x$沿 ODE 轨迹移动，$t$时刻的位置为$\psi_t(x)$，$t=1$时到达目标位置$\psi_1(x) \sim q$。
 
 ##### （4）三者的核心关联
 速度场$u_t$生成流$\psi_t$，流$\psi_t$推动样本沿概率路径$p_t$移动，最终满足：
-$
+$$
 X_t = \psi_t(X_0) \sim p_t \quad (\forall X_0 \sim p_0)
-$
+$$
 即：初始样本$X_0$沿流$\psi_t$移动后，$t$时刻的样本$X_t$服从中间分布$p_t$。
 
 #### 2.3 FM 的核心流程：路径设计→模型训练→样本生成
@@ -133,19 +133,19 @@ $
 ##### 步骤 1：设计概率路径$p_t$（图 2b）
 章节选择了最常用的**线性概率路径**（也叫“条件最优传输路径”），其构造逻辑如下：
 1. 先定义**条件概率路径$p_{t|1}(x | x_1)$**：对于每个目标样本$x_1 \sim q$，定义一个从源分布$p$到$\delta_{x_1}$（仅在$x_1$处概率为 1 的delta分布）的条件路径：
-  $
+  $$
    p_{t|1}(x | x_1) = \mathcal{N}\left(x \mid t x_1, (1-t)^2 I\right)
-  $
+  $$
    - 直观理解：$t$时刻的条件分布是均值为$t x_1$、方差为$(1-t)^2 I$的高斯分布——$t$越大，均值越接近目标样本$x_1$，方差越小，最终$t=1$时收敛到$x_1$。
 
 2. 再通过“边缘化”得到**边际概率路径$p_t$**：聚合所有条件路径，得到全局路径：
-  $
+  $$
    p_t(x) = \int p_{t|1}(x | x_1) q(x_1) dx_1
-  $
+  $$
    - 等价采样方式：为了避免积分，可通过“源样本和目标样本的线性组合”直接采样$X_t$：
-    $
+    $$
      X_t = t X_1 + (1-t) X_0 \quad (X_0 \sim p, X_1 \sim q)
-    $
+    $$
    - 这是 FM 简化计算的关键：无需显式建模$p_t$，只需通过线性组合即可生成中间样本$X_t$。
 
 ##### 步骤 2：训练速度场$u_t^\theta$（图 2c）
@@ -153,20 +153,20 @@ $
 
 ###### （1）真实速度场$u_t$的简化
 直接计算$u_t$复杂，但通过“条件路径”可推导得**条件真实速度场**：
-$
+$$
 u_t(x | x_1) = \frac{x_1 - x}{1-t}
-$
+$$
 - 直观理解：对于中间样本$x$，其“理想移动速度”与“当前位置到目标$x_1$的距离”成正比，与“剩余时间$1-t$”成反比——确保$t=1$时刚好到达$x_1$。
 
 ###### （2）FM 损失函数
 由于边际速度场$u_t(x) = \mathbb{E}[u_t(x | X_1) | X_t = x]$，直接优化$u_t$不可行，但章节证明了“边际损失”与“条件损失”的梯度等价（式 2.8），因此采用**条件 Flow Matching 损失（CFM 损失）**：
-$
+$$
 \mathcal{L}_{CFM}(\theta) = \mathbb{E}_{t \sim U[0,1], X_0 \sim p, X_1 \sim q} \left\| u_t^\theta(X_t) - \frac{X_1 - X_t}{1-t} \right\|^2
-$
+$$
 - 简化到极致的形式（代入$X_t = t X_1 + (1-t) X_0$）：
- $
+ $$
   \mathcal{L}_{CFM}^{OT,Gauss}(\theta) = \mathbb{E}_{t, X_0, X_1} \left\| u_t^\theta(X_t) - (X_1 - X_0) \right\|^2
- $
+ $$
 - 本质：MSE 回归——让模型输出的速度，逼近“源样本到目标样本的直接差值”（因线性路径的理想速度可简化为$X_1 - X_0$）。
 
 ##### 步骤 3：生成样本（图 2d）
@@ -238,9 +238,9 @@ for i in range(n_steps):
 - 考虑$d$维欧氏空间$\mathbb{R}^d$中的随机向量$X$，其 PDF 满足$p_X(x) \geq 0$且$\int_{\mathbb{R}^d} p_X(x) dx = 1$；
 - 事件$A \subset \mathbb{R}^d$的概率为$\mathbb{P}(X \in A) = \int_A p_X(x) dx$；
 - 常用分布：$d$维各向同性高斯分布$\mathcal{N}(x \mid \mu, \sigma^2 I)$，其 PDF 为：
- $
+ $$
   \mathcal{N}(x \mid \mu, \sigma^2 I) = (2\pi\sigma^2)^{-d/2} \exp\left(-\frac{\|x - \mu\|_2^2}{2\sigma^2}\right)
- $
+ $$
 
 ##### （2）期望与无意识统计学家法则（Law of the Unconscious Statistician, LOTUS）
 - 期望定义：$\mathbb{E}[X] = \int x p_X(x) dx$，是“最小二乘意义下最接近$X$的常数向量”；
@@ -249,9 +249,9 @@ for i in range(n_steps):
 #### 3.2 条件密度与期望
 ##### （1）联合密度与边际密度
 - 对于两个随机向量$X, Y$，联合 PDF$p_{X,Y}(x,y)$满足边际化性质：
- $
+ $$
   p_X(x) = \int p_{X,Y}(x,y) dy, \quad p_Y(y) = \int p_{X,Y}(x,y) dx
- $
+ $$
 
 ##### （2）条件密度与贝叶斯法则
 - 条件 PDF 定义：$p_{X \mid Y}(x \mid y) = \frac{p_{X,Y}(x,y)}{p_Y(y)}$（要求$p_Y(y) > 0$）；
@@ -283,9 +283,9 @@ for i in range(n_steps):
 
 ###### 推前映射：分布的变换规则
 - 若$X \sim p_X$，且$Y = \psi(X)$（$\psi$为$C^1$微分同胚），则$Y$的 PDF$p_Y$可通过“变量替换”推导得：
- $
+ $$
   p_Y(y) = p_X\left(\psi^{-1}(y)\right) \left| \det \partial_y \psi^{-1}(y) \right|
- $
+ $$
   -$\partial_y \psi^{-1}(y)$是逆变换的雅可比矩阵；
   - 行列式的绝对值保证了概率密度的非负性和积分守恒（$\int p_Y(y) dy = 1$）；
 - 符号表示：用$\psi_\sharp p_X$表示“$\psi$对$p_X$的推前映射”，即$p_Y = \psi_\sharp p_X$。
@@ -341,27 +341,27 @@ $$p_Y(y) = p_X(x) \cdot \left| \det \nabla \phi(x) \right|^{-1}.$$
 
 ##### （2）流模型的马尔可夫性
 对于任意$0 \leq t < s \leq 1$，有：
-$
+$$
 X_s = \psi_s(X_0) = \psi_s\left(\psi_t^{-1}(X_t)\right) = \psi_{s \mid t}(X_t)
-$
+$$
 其中$\psi_{s \mid t} = \psi_s \circ \psi_t^{-1}$（$\psi_s$与$\psi_t^{-1}$的复合）。这表明：$X_s$的分布仅依赖于$X_t$，与更早的状态无关——流模型是马尔可夫过程，且是**确定性马尔可夫过程**（区别于扩散模型的随机性）。
 
 ##### （3）流与速度场的等价关系
 这是章节的核心结论：流$\psi_t$与速度场$u_t$是“一一对应”的，具体通过 ODE 关联：
 1. 由速度场生成流：若速度场$u_t: [0,1] \times \mathbb{R}^d \to \mathbb{R}^d$是$C^r$光滑的（局部 Lipschitz 连续），则通过以下 ODE 可唯一确定流$\psi_t$：
-  $
+  $$
    \begin{cases}
    \frac{d}{dt} \psi_t(x) = u_t\left(\psi_t(x)\right) \quad \text{（流 ODE）} \\
    \psi_0(x) = x \quad \text{（初始条件）}
    \end{cases}
-  $
+  $$
    - 存在性与唯一性定理（Theorem 1）：若$u_t$是$C^r$光滑的，则上述 ODE 存在唯一解$\psi_t(x)$，且$\psi_t$是$C^r$微分同胚；
    - 直观理解：速度场$u_t$规定了每个位置$x$在时刻$t$的瞬时移动方向和速率，流$\psi_t$是“沿这些瞬时速度积分得到的轨迹”。
 
 2. 由流提取速度场：若$\psi_t$是$C^1$流，则其对应的速度场可通过“对时间求导”得到：
-  $
+  $$
    u_t(x) = \dot{\psi}_t\left(\psi_t^{-1}(x)\right)
-  $
+  $$
    其中$\dot{\psi}_t = \frac{d}{dt} \psi_t$——本质是“先通过逆变换找到$x$在$t=0$时刻的初始位置，再计算该初始位置在$t$时刻的瞬时速度”。
 
 #### 3.5 概率路径与连续性方程（Continuity Equation）
@@ -372,9 +372,9 @@ $
 
 ##### （2）连续性方程：概率守恒的数学表达
 若速度场$u_t$生成概率路径$p_t$（即$X_t = \psi_t(X_0) \sim p_t$），则$(u_t, p_t)$必须满足连续性方程：
-$
+$$
 \frac{d}{dt} p_t(x) + \text{div}\left(p_t(x) u_t(x)\right) = 0
-$
+$$
 - 散度（div）定义：$\text{div}(v)(x) = \sum_{i=1}^d \partial_{x^i} v^i(x)$，描述向量场在某点的“发散程度”；
 - 物理意义：概率是“守恒量”——局部概率密度的变化率（$\frac{d}{dt} p_t(x)$）等于负的“概率通量的散度”（$\text{div}(p_t u_t)$），即“局部概率的增加量 = 流入的概率通量 - 流出的概率通量”（如图 8 所示）。
 
@@ -390,9 +390,9 @@ $
 
 ##### （1）似然的时间演化方程
 对于流模型$X_t = \psi_t(X_0)$，目标样本$X_1 = \psi_1(X_0) \sim q$的对数似然$\log p_1(X_1)$满足：
-$
+$$
 \frac{d}{dt} \log p_t\left(\psi_t(x)\right) = -\text{div}\left(u_t\right)\left(\psi_t(x)\right)
-$
+$$
 
 **公式含义**：$x$为固定起点（如$X_0 = x$），$\psi_t(x)$为从$x$出发沿速度场$u_t$演化到时刻$t$的位置；$\log p_t(\psi_t(x))$即该轨迹在$t$时刻那一点的对数密度。等式表示：沿同一条轨迹，对数密度对时间的导数等于该点速度场散度的负值——散度越大，该点密度随时间减少得越快。
 
@@ -409,24 +409,24 @@ $
 
 ##### （2）高维场景下的散度估计
 当$d$较大时，直接计算$\text{div}(u_t(x))$（即雅可比矩阵的迹）计算成本极高（复杂度$O(d^2)$），章节采用 **Hutchinson 迹估计** 实现无偏近似：
-$
+$$
 \text{div}(u_t(x)) = \mathbb{E}_Z \left[ \text{tr}\left(Z^T \partial_x u_t(x) Z\right) \right]
-$
+$$
 其中$Z \sim \mathcal{N}(0, I)$——通过随机向量$Z$可将散度计算复杂度降至$O(d)$，且只需一次向量-雅可比乘积（VJP）反向传播即可实现。
 
 ##### （3）似然估计的最终形式
 将 Hutchinson 估计代入似然演化方程，积分后得到对数似然的无偏估计：
-$
+$$
 \log p_1(\psi_1(x)) = \log p_0(x) - \mathbb{E}_Z \int_0^1 \text{tr}\left(Z^T \partial_x u_t(\psi_t(x)) Z\right) dt
-$
+$$
 - 实际计算时，需通过“反向求解 ODE”实现（从$t=1$到$t=0$），代码示例见 Code 3。
 
 
 #### 3.7 流模型的训练：基于似然最大化
 传统流模型（如 CNF）的训练目标是“最大化训练数据的对数似然”，即：
-$
+$$
 \mathcal{L}(\theta) = -\mathbb{E}_{Y \sim q} \log p_1^\theta(Y)
-$
+$$
 其中$p_1^\theta$是流模型$\psi_t^\theta$生成的目标分布。
 
 ##### 关键局限
@@ -468,9 +468,9 @@ FM采用“条件路径+边际化”的构建方式，大幅简化路径设计�
    - 典型示例：高斯条件路径$p_{t|1}(x|x_1) = \mathcal{N}(x | tx_1, (1-t)^2I)$，随$t \to 1$逐渐收敛到$\delta_{x_1}(x)$。
 
 2. **边际概率路径**：通过对所有目标样本的条件路径加权聚合，得到全局概率路径：
-  $
+  $$
    p_t(x) = \int p_{t|1}(x|x_1) q(x_1) dx_1
-  $
+  $$
    加权系数由目标分布$q(x_1)$决定，确保边际路径满足边界条件$p_0=p$和$p_1=q$。
 
 #### 路径设计的核心要求
@@ -486,9 +486,9 @@ FM采用“条件路径+边际化”的构建方式，大幅简化路径设计�
    - 示例：对于高斯条件路径$p_{t|1}(x|x_1) = \mathcal{N}(x | tx_1, (1-t)^2I)$，条件速度场为$u_t(x|x_1) = \frac{x_1 - x}{1-t}$。
 
 2. **边际速度场**：通过对条件速度场加权平均，得到生成边际路径$p_t$的边际速度场：
-  $
+  $$
    u_t(x) = \int u_t(x|x_1) p_{1|t}(x_1|x) dx_1
-  $
+  $$
    其中$p_{1|t}(x_1|x) = \frac{p_{t|1}(x|x_1)q(x_1)}{p_t(x)}$（由贝叶斯法则推导），表示给定当前样本$x$时目标样本$x_1$的后验概率。
 
 {{< admonition tip "具体实现" false >}}
@@ -858,23 +858,23 @@ FM的训练目标是让参数化速度场$u_{t}^{\theta}(x)$逼近真实边际�
 
 #### 核心损失函数
 1. **Flow Matching损失（FM损失）**：
-  $
+  $$
    \mathcal{L}_{FM}(\theta) = \mathbb{E}_{t \sim U[0,1], X_t \sim p_t} D(u_t(X_t), u_{t}^{\theta}(X_t))
-  $
+  $$
    其中$D$是Bregman散度（如平方$\ell_2$范数$D(u,v)=\|u-v\|^2$），表示在概率路径上让参数化速度场逼近真实边际速度场。
    - 问题：真实边际速度场$u_t(X_t)$不可直接计算，因此该损失无法直接优化。
 
 2. **条件Flow Matching损失（CFM损失）**：
-  $
+  $$
    \mathcal{L}_{CFM}(\theta) = \mathbb{E}_{t \sim U[0,1], Z, X_t \sim p_{t|Z}(\cdot|Z)} D(u_t(X_t|Z), u_{t}^{\theta}(X_t))
-  $
+  $$
    直接使用条件速度场$u_t(X_t|Z)$作为监督信号，无需计算边际速度场。
 
 #### 关键定理（Theorem 4）
 FM损失与CFM损失的梯度完全等价：
-$
+$$
 \nabla_{\theta} \mathcal{L}_{FM}(\theta) = \nabla_{\theta} \mathcal{L}_{CFM}(\theta)
-$
+$$
 且CFM损失的最小化器恰好是真实边际速度场$u_t(x)$。
 
 ##### 证明核心逻辑
@@ -935,22 +935,22 @@ CFM损失是FM可落地的关键：通过条件速度场提供监督信号，避
 
 #### 条件流定义
 条件流$\psi_t(x|x_1)$是满足以下条件的时间依赖映射：
-$
+$$
 \psi_t(x|x_1) = \begin{cases} x & t=0 \\ x_1 & t=1 \end{cases}
-$
+$$
 且$\psi_t(x|x_1)$关于$(t,x)$光滑，关于$x$是微分同胚（diffeomorphism，可逆且导数连续）。
 
 #### 条件路径与条件速度场的推导
 1. **条件路径**：由条件流的推前映射（push-forward map）定义：
-  $
+  $$
    p_{t|1}(x|x_1) = [\psi_t(\cdot|x_1)_{\sharp} \pi_{0|1}(\cdot|x_1)](x)
-  $
+  $$
    即通过条件流将初始分布$\pi_{0|1}(\cdot|x_1)$推前得到条件路径，天然满足边界条件$p_{0|1}(x|x_1)=\pi_{0|1}(x|x_1)$和$p_{1|1}(x|x_1)=\delta_{x_1}(x)$。
 
 2. **条件速度场**：由条件流的时间导数提取（流与速度场的等价性）：
-  $
+  $$
    u_t(x|x_1) = \dot{\psi}_t(\psi_t^{-1}(x|x_1)|x_1)
-  $
+  $$
    其中$\dot{\psi}_t = \frac{d}{dt}\psi_t$，表示条件流在逆映射点的瞬时速度。
 
 #### 核心优势
@@ -970,16 +970,16 @@ $
 
 #### 最优传输背景
 动态OT问题的目标是找到动能最小的概率路径和速度场：
-$
+$$
 \min_{p_t,u_t} \int_0^1 \int \|u_t(x)\|^2 p_t(x) dx dt \quad s.t. \ p_0=p, p_1=q, \text{连续性方程}
-$
+$$
 其解为OT位移插值器$\psi_t^*(x) = t\phi(x) + (1-t)x$（$\phi$是OT映射），对应的速度场为常数$\phi(x) - x$。
 
 #### 线性条件流的推导
 为最小化条件速度场的动能上界，通过变分法求解得到线性条件流：
-$
+$$
 \psi_t(x|x_1) = tx_1 + (1-t)x
-$
+$$
 即样本沿源样本$x$到目标样本$x_1$的直线演化。
 
 #### 关键性质
@@ -992,22 +992,22 @@ $
 
 #### 定义与调度器约束
 仿射条件流的形式为：
-$
+$$
 \psi_t(x|x_1) = \alpha_t x_1 + \sigma_t x
-$
+$$
 其中调度器$\alpha_t, \sigma_t: [0,1] \to [0,1]$需满足：
 - 边界条件：$\alpha_0=0, \sigma_0=1$（$t=0$时为源样本$x$）；$\alpha_1=1, \sigma_1=0$（$t=1$时为目标样本$x_1$）；
 - 单调性：$\dot{\alpha}_t > 0, -\dot{\sigma}_t > 0$（$\alpha_t$递增，$\sigma_t$递减）。
 
 #### 核心推导
 1. **条件速度场**：由仿射流的时间导数得到：
-  $
+  $$
    u_t(x|x_1) = \dot{\alpha}_t x_1 + \dot{\sigma}_t x
-  $
+  $$
 2. **边际速度场**：代入边际速度场公式，得到：
-  $
+  $$
    u_t(x) = \mathbb{E}[\dot{\alpha}_t X_1 + \dot{\sigma}_t X_0 | X_t = x]
-  $
+  $$
    其中$X_t = \alpha_t X_1 + \sigma_t X_0$（仿射流定义的样本演化）。
 
 #### 关键扩展
@@ -1019,13 +1019,13 @@ $
 三种参数化可通过贝叶斯法则和条件期望相互转换（见表1）。
 
 **目标预测形式的推导**：由仿射关系$X_t = \alpha_t X_1 + \sigma_t X_0$得$X_0 = (X_t - \alpha_t X_1)/\sigma_t$（$\sigma_t \neq 0$）。代入边际速度场$u_t(x) = \mathbb{E}[\dot{\alpha}_t X_1 + \dot{\sigma}_t X_0 | X_t = x]$得
-$
+$$
 u_t(x) = \mathbb{E}\left[\dot{\alpha}_t X_1 + \dot{\sigma}_t \frac{X_t - \alpha_t X_1}{\sigma_t} \;\bigg|\; X_t = x\right].
-$
+$$
 在条件$X_t = x$下，$X_t$为常数$x$，故
-$
+$$
 u_t(x) = \frac{\dot{\sigma}_t}{\sigma_t}x + \left(\dot{\alpha}_t - \alpha_t \frac{\dot{\sigma}_t}{\sigma_t}\right) \mathbb{E}[X_1 | X_t=x].
-$
+$$
 源预测形式同理，用$X_1 = (X_t - \sigma_t X_0)/\alpha_t$代入即可。
 
 ##### 4.8.2 训练后速度调度器更换（Post-training velocity scheduler change） TODO
@@ -1493,7 +1493,7 @@ for x_0, x_1 in dataloader:  ## 来自π0,1的样本，形状为[batch_size, *da
 ### 5.7 详细补充文档
   [Flow Matching Guide and Code 第5章解读：指数映射-对数映射-测地线条件流](/mywebsite/flow-matching-guide-and-code-5-non-euclidean-flow-matching/)
 
-  [Flow Matching Guide and Code 第5章解读：Non-Euclidean Flow Matching](Flow%20Matching%20Guide%20and%20Code%20第5章解读：Non-Euclidean%20Flow%20Matching.md)
+  [[Flow Matching Guide and Code 第5章解读：Non-Euclidean Flow Matching]]
 
 ## 6 Continuous Time Markov Chain Models
 本节将连续时间马尔可夫链（CTMC）作为流模型的替代生成模型，适用于生成离散数据（即位于离散（且有限）状态空间中的数据）。CTMC是马尔可夫过程，是后面第7节讨论的离散流匹配（DFM）（Campbell等人，2024；Gat等人，2024）生成模型范式的基础。因此，本节与第3节类似，在第3节中我们将流作为流匹配（FM）生成模型范式的基础进行介绍。
@@ -2176,13 +2176,13 @@ $$
 
 | 名称 | 流（Flow） | 扩散过程（Diffusion） | 跳跃过程（Jump process） | 连续时间马尔可夫链（Continuous-time Markov chain） |
 | --- | --- | --- | --- | --- |
-| 状态空间$S$|$S=\mathbb{R}^{d}$|$S=\mathbb{R}^{d}$| 任意$S$| 有限$S$（$|S|<\infty$） |
+| 状态空间$S$|$S=\mathbb{R}^{d}$|$S=\mathbb{R}^{d}$| 任意$S$| 有限$S$（$\vert S\vert <\infty$） |
 | 参数 | 速度场：$u_{t}(x) \in \mathbb{R}^{d}$| 扩散系数：$\sigma_{t}(x) \in \mathbb{R}^{d \times d}$（半正定矩阵） | 跳跃测度$Q_{t}(d y, x)$| 速率矩阵：$u_{t} \in \mathbb{R}^{S \times S}$，满足$1^{T} u_{t}=0$且$u_{t}(x';x) \geq 0$（$x'\neq x$） |
 | 采样方式 |$X_{t+h}=X_{t}+h u_{t}\left(X_{t}\right)$|$X_{t+h}=X_{t}+\sqrt{h} \sigma_{t}\left(X_{t}\right) \epsilon_{t}$，其中$\epsilon_{t} \sim \mathcal{N}(0, I)$| 以概率$1-h \int Q_{t}(d y, x)$保持$X_{t+h}=X_{t}$；以概率$h \int Q_{t}(d y, x)$从$\frac{Q_{t}(d y, x)}{\int Q_{t}(d y, x)}$中采样$X_{t+h}$|$X_{t+h} \sim\left(I+h u_{t}\right)\left(\cdot ; X_{t}\right)$|
 | 生成器$\mathcal{L}_{t}$|$\nabla f^{T} u_{t}$|$\frac{1}{2} \nabla^{2} f \cdot \sigma_{t}^{2}$|$\int [f(y)-f(x)]Q_{t}(dy,x)$|$f^{T} u_{t}$|
 | 科尔莫戈罗夫前向方程（KFE，伴随形式） | 连续性方程：$\partial_{t} p_{t}=-div\left(p_{t} u_{t}\right)$| 福克-普朗克方程：$\partial_{t} p_{t}=\frac{1}{2} \nabla^{2} \cdot\left(p_{t} \sigma_{t}^{2}\right)$| 跳跃连续性方程：$\partial_{t} p_{t}(x)=\int \left[Q_{t}(x, y) p_{t}(y)-Q_{t}(y, x) p_{t}(x)\right] \nu(d y)$| 质量守恒：$\partial_{t} p_{t}=u_{t} p_{t}$|
 | 边际形式 |$\mathbb{E}_{Z \sim p_{Z \mid t}(\cdot \mid x)}\left[u_{t}(x \mid Z)\right]$|$\mathbb{E}_{Z \sim p_{Z \mid t}(\cdot \mid x)}\left[\sigma_{t}^{2}(x \mid Z)\right]$|$\mathbb{E}_{Z \sim p_{Z \mid t}(\cdot \mid x)}\left[Q_{t}(y, x \mid Z)\right]$|$\mathbb{E}_{Z \sim p_{Z \mid t}(\cdot \mid x)}\left[u_{t}(y ; x \mid Z)\right]$|
-| 生成器匹配（GM）损失示例 |$\left\|u_{t}(X \mid Z)-u_{t}^{\theta}(X)\right\|^{2}$|$\left\|\sigma_{t}^{2}(X \mid Z)-\left(\sigma_{t}^{\theta}\right)^{2}(X)\right\|_{2}^{2}$|$\int Q_{t}(y,X|Z)\log \frac{Q_{t}(y,X|Z)}{Q_{t}^{\theta}(y;X)} \nu(d y)$|$\sum_{y \neq x} u_{t}(y;X|Z)\log \frac{u_{t}(y;X|Z)}{u_{t}^{\theta}(y;X)}$|
+| 生成器匹配（GM）损失示例 |$\left\|u_{t}(X \mid Z)-u_{t}^{\theta}(X)\right\|^{2}$|$\left\|\sigma_{t}^{2}(X \mid Z)-\left(\sigma_{t}^{\theta}\right)^{2}(X)\right\|_{2}^{2}$|$\int Q_{t}(y,X\vert Z)\log \frac{Q_{t}(y,X\vert Z)}{Q_{t}^{\theta}(y;X)} \nu(d y)$|$\sum_{y \neq x} u_{t}(y;X\vert Z)\log \frac{u_{t}(y;X\vert Z)}{u_{t}^{\theta}(y;X)}$|
 
 表2 连续时间马尔可夫过程（CTMP）生成模型的部分示例及其通过生成器匹配（GM）的学习方式。此列表并非详尽无遗，推导过程见第8章。对于扩散过程，我们假设漂移项为零（漂移项相关内容已包含在“流”列中）。科尔莫戈罗夫前向方程（KFE）以伴随形式列出，即假设跳跃核$Q_{t}(y, x)$和密度$p_{t}(x)$关于参考测度$\nu$存在。“半正定矩阵（p.s.d.）”：正定半正定矩阵。
 

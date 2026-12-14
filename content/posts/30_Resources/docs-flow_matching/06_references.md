@@ -1,6 +1,25 @@
+---
+title: "参考资料与延伸阅读"
+subtitle: ""
+date: 2026-09-16T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "docs-flow_matching 参考资料与延伸阅读。"
+summary: "docs-flow_matching 参考资料与延伸阅读。"
+tags: [flow matching, tutorial]
+categories: [docs flow_matching]
+series: [flow-matching-docs]
+weight: 6
+series_weight: 6
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 参考资料与延伸阅读
 
-> [返回文档索引](../TECHNICAL_INDEX.md)
+> [返回文档索引](README.md)
 
 以下链接按“与本项目代码的直接关系”组织。论文优先使用 arXiv、PMLR 或官方项目页；博客用于建立直觉，不能替代论文中的假设和证明。
 

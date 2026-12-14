@@ -34,6 +34,9 @@ featuredImagePreview: ""
 | 7 | [07-train-time-methods.md](./07-train-time-methods.md) | FQL、EDP、QAM、IQL、SAC 等训练时方法 |
 | 8 | [08-networks-and-modules.md](./08-networks-and-modules.md) | 网络结构、公共工具、扩散模块 |
 | 9 | [09-data-training-evaluation.md](./09-data-training-evaluation.md) | 数据集、训练主循环、评估与实验脚本 |
+| — | [10-agents-algorithms-comparison.md](./10-agents-algorithms-comparison.md) | agents/ 下全部算法的原理、特点与横向优缺点对比（选型手册） |
+| — | [gqf.md](./gqf.md) | QGF 算法原理、训练与测试时 Q 引导推理 |
+| — | [qam.md](./qam.md) | QAM（Q-guided Action Matching）原理与训练/推理流程 |
 
 ## 整体架构（一图速览）
 
@@ -96,3 +99,26 @@ featuredImagePreview: ""
 | $H$ | `horizon_length`（动作块长度 / n-step 步数） |
 | $w$ | `guidance_weight` 测试时引导强度 |
 | $\gamma$ | `discount` 折扣因子 |
+
+
+---
+
+## Obsidian 双链索引
+
+> 供 Obsidian 图谱与反向链接；上方 Markdown 相对链保留（Hugo/GitHub 可读）。
+
+| 笔记 |
+|------|
+| [[01-algorithm-overview]] |
+| [[02-flow-matching-bc]] |
+| [[03-iql-critic-value]] |
+| [[04-qgf-core]] |
+| [[05-inference-guidance-variants]] |
+| [[06-test-time-baselines]] |
+| [[07-train-time-methods]] |
+| [[08-networks-and-modules]] |
+| [[09-data-training-evaluation]] |
+| [[10-agents-algorithms-comparison]] |
+| [[gqf]] |
+| [[qam]] |
+| [[KL正则化最优策略详细解释]] |

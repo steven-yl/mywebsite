@@ -297,8 +297,8 @@ loss = F.cross_entropy(
 
 | 指标 | 公式 | 用途 |
 |------|------|------|
-| Action Accuracy | $\frac{1}{|T_a|}\sum \mathbb{1}[\hat{a}_t = a_t]$ | 监控收敛 |
-| L1 Loss | $\frac{1}{|T_a|}\sum |\text{decode}(\hat{a}_t) - \text{decode}(a_t)|$ | 连续动作精度 |
+| Action Accuracy | $\frac{1}{\vert T_a\vert }\sum \mathbb{1}[\hat{a}_t = a_t]$ | 监控收敛 |
+| L1 Loss | $\frac{1}{\vert T_a\vert }\sum \vert \text{decode}(\hat{a}_t) - \text{decode}(a_t)\vert $ | 连续动作精度 |
 
 ---
 

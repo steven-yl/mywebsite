@@ -21,7 +21,7 @@ featuredImagePreview: ""
 
 本文整合 `configs/vla/`、`configs/robot_configs/` 与 `utils/arguments.py` 中的参数说明。
 
-完整训练指南另见：[configs/vla/Training_Config.md](../../configs/vla/Training_Config.md)
+完整训练指南另见：`configs/vla/Training_Config.md`
 
 ---
 

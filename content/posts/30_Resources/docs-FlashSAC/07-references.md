@@ -1,3 +1,22 @@
+---
+title: "7. 参考资料与延伸阅读"
+subtitle: ""
+date: 2026-09-16T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "FlashSAC 参考资料与延伸阅读。"
+summary: "FlashSAC 参考资料与延伸阅读。"
+tags: [FlashSAC, RL, robots]
+categories: [docs FlashSAC]
+series: [flashsac-docs]
+weight: 7
+series_weight: 7
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 7. 参考资料与延伸阅读
 
 [上一章：API](06-api-reference.md) · [返回索引](README.md)

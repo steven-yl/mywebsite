@@ -113,9 +113,9 @@ summary: "《The Principles of Diffusion Models》（arXiv:2510.21890）全文�
 -$a$标量  
 -$\mathbf{a}$列向量（如$\mathbf{a} \in \mathbb{R}^D$）  
 -$A$矩阵（如$A \in \mathbb{R}^{m \times n}$）  
--$A^\top$$A$的转置  
--$\mathrm{Tr}(A)$$A$的迹  
--$I_D$$D\times D$单位矩阵  
+-$A^\top$ $A$的转置  
+-$\mathrm{Tr}(A)$ $A$的迹  
+-$I_D$ $D\times D$单位矩阵  
 -$I$单位矩阵（维数由上下文给出）  
 -$\mathrm{diag}(\mathbf{a})$对角元为$\mathbf{a}$的对角矩阵  
 -$\phi, \theta$可学习神经网络参数  
@@ -123,13 +123,13 @@ summary: "《The Principles of Diffusion Models》（arXiv:2510.21890）全文�
 -$\phi^*, \theta^*$优化问题的最优参数  
 
 ### 微积分
--$\frac{\partial y}{\partial x}$$y$对$x$的偏导（按分量）  
--$\frac{dy}{dx}$或$Dy(x)$$y$对$x$的（Fréchet）全导数  
+-$\frac{\partial y}{\partial x}$ $y$对$x$的偏导（按分量）  
+-$\frac{dy}{dx}$或$Dy(x)$ $y$对$x$的（Fréchet）全导数  
 -$\nabla_x y$标量$y:\mathbb{R}^D\to\mathbb{R}$的梯度（$\mathbb{R}^D$中的列向量）  
--$\frac{\partial F}{\partial x}$或$\nabla_x F$$F:\mathbb{R}^n\to\mathbb{R}^m$的雅可比矩阵（形状$m\times n$）  
+-$\frac{\partial F}{\partial x}$或$\nabla_x F$ $F:\mathbb{R}^n\to\mathbb{R}^m$的雅可比矩阵（形状$m\times n$）  
 -$\nabla\cdot y$向量场$y:\mathbb{R}^D\to\mathbb{R}^D$的散度（标量）  
--$\nabla_x^2 f(x)$或$H(f)(x)$$f:\mathbb{R}^D\to\mathbb{R}$的 Hessian（形状$D\times D$）  
--$\int f(x)\,dx$$f$在$x$定义域上的积分  
+-$\nabla_x^2 f(x)$或$H(f)(x)$ $f:\mathbb{R}^D\to\mathbb{R}$的 Hessian（形状$D\times D$）  
+-$\int f(x)\,dx$ $f$在$x$定义域上的积分  
 
 ### 概率与信息论
 -$p(a)$连续向量$a$上的密度/分布  
@@ -138,7 +138,7 @@ summary: "《The Principles of Diffusion Models》（arXiv:2510.21890）全文�
 -$p_{\mathrm{src}}$源分布  
 -$p_{\mathrm{tgt}}$目标分布  
 -$a \sim p$随机向量$a$服从分布$p$ 
--$\mathbb{E}_{x\sim p}[f(x)]$$f(x)$在$p(x)$下的期望  
+-$\mathbb{E}_{x\sim p}[f(x)]$ $f(x)$在$p(x)$下的期望  
 -$\mathbb{E}[f(x)|z]$或$\mathbb{E}_{x\sim p(\cdot|z)}[f(x)]$给定$z$时$f(x)$的条件期望  
 -$\mathrm{Var}(f(x))$在$p(x)$下的方差  
 -$\mathrm{Cov}(f(x),g(x))$在$p(x)$下的协方差  

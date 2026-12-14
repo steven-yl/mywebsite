@@ -7,6 +7,7 @@ authors: [Steven]
 tags: [CS492D]
 categories: [docs CS492D]
 series: [CS492D系列]
+description: VAE ELBO 公式推导。
 ---
 
 ## VAE

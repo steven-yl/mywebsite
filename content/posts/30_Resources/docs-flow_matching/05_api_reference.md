@@ -1,6 +1,25 @@
+---
+title: "完整代码 API 清单"
+subtitle: ""
+date: 2026-09-16T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "docs-flow_matching 完整代码 API 清单。"
+summary: "docs-flow_matching 完整代码 API 清单。"
+tags: [flow matching, tutorial]
+categories: [docs flow_matching]
+series: [flow-matching-docs]
+weight: 5
+series_weight: 5
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 完整代码 API 清单
 
-> [返回文档索引](../TECHNICAL_INDEX.md)
+> [返回文档索引](README.md)
 
 本章按当前仓库逐文件列出类、函数和有行为的方法。简单 `__init__.py` 的作用是重导出符号；数据类字段也单独说明。数学推导见第 2、3 章，工程调用见第 4 章。
 

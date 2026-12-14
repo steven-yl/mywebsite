@@ -1,3 +1,22 @@
+---
+title: "5. 环境适配与机器人任务"
+subtitle: ""
+date: 2026-09-16T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "FlashSAC 环境适配与机器人任务。"
+summary: "FlashSAC 环境适配与机器人任务。"
+tags: [FlashSAC, RL, robots]
+categories: [docs FlashSAC]
+series: [flashsac-docs]
+weight: 5
+series_weight: 5
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 5. 环境适配与机器人任务
 
 [上一章：训练与数据](04-training-and-data.md) · [返回索引](README.md) · [下一章：API](06-api-reference.md)

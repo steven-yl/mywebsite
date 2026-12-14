@@ -104,3 +104,31 @@ zeta/
 | GitHub | https://github.com/kyegomez/zeta |
 | PyPI | https://pypi.org/project/zetascale |
 | 论文合集 | 各章节内按算法附论文/博客/开源实现链接 |
+
+
+---
+
+## Obsidian 双链索引
+
+> 供 Obsidian 图谱与反向链接；上方 Markdown 相对链保留（Hugo/GitHub 可读）。
+
+| 笔记 |
+|------|
+| [[01-overview]] |
+| [[02-structs]] |
+| [[03-attention]] |
+| [[04-embeddings-biases-masks]] |
+| [[05-ssm-mamba]] |
+| [[06-moe]] |
+| [[07-vision-conv]] |
+| [[08-multimodal]] |
+| [[09-quantization]] |
+| [[10-models]] |
+| [[11-ops]] |
+| [[12-optim]] |
+| [[13-rl]] |
+| [[14-training]] |
+| [[15-utils]] |
+| [[16-nn-modules-catalog]] |
+| [[17-internal-modules]] |
+| [[appendix-norm-activation-ffn]] |

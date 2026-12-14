@@ -16,7 +16,11 @@ hiddenFromSearch: false
 featuredImage: ""
 featuredImagePreview: ""
 
-summary: "基于 [Algomancer/Minimal-Drifting-Models](https://github.com/Algomancer/Minimal-Drifting-Models) 与论文 Generative Modeling via Drifting (Deng et al., 2026)，详解漂移场 V、训练损失、推理 1-NFE，以及 Sinkhorn / 特征函数 / 自编码器扩展。"
+summary: "基于
+  [Algomancer/Minimal-Drifting-Models](https://github.com/Algomancer/Minimal-Dr\
+  ifting-Models) 与论文 Generative Modeling via Drifting (Deng et al., 2026)，详解漂移场
+  V、训练损失、推理 1-NFE，以及 Sinkhorn / 特征函数 / 自编码器扩展。"
+description: Minimal Drifting Models 论文笔记。
 ---
 
 # Minimal-Drifting-Models 算法与实现说明

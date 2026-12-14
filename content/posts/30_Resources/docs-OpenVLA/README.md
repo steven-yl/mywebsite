@@ -117,3 +117,21 @@ openvla/
 2. **LoRA 微调新任务**：读 [05-training-and-fine-tuning.md](./05-training-and-fine-tuning.md) + [04-data-pipeline-rlds.md](./04-data-pipeline-rlds.md)
 3. **从头预训练 VLA**：读 [01-architecture-overview.md](./01-architecture-overview.md) → [05-training-and-fine-tuning.md](./05-training-and-fine-tuning.md)
 4. **理解算法原理**：按 02 → 03 → 04 顺序阅读
+
+
+---
+
+## Obsidian 双链索引
+
+> 供 Obsidian 图谱与反向链接；上方 Markdown 相对链保留（Hugo/GitHub 可读）。
+
+| 笔记 |
+|------|
+| [[01-architecture-overview]] |
+| [[02-vision-language-model]] |
+| [[03-action-tokenization-and-prediction]] |
+| [[04-data-pipeline-rlds]] |
+| [[05-training-and-fine-tuning]] |
+| [[06-inference-and-deployment]] |
+| [[07-evaluation]] |
+| [[08-configuration-and-modules]] |

@@ -1,3 +1,22 @@
+---
+title: "7. 工具：ros2controlcli 与 rqt_controller_manager"
+subtitle: ""
+date: 2026-12-08T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "ros2_control 工具链：ros2controlcli 与 rqt_controller_manager。"
+summary: "ros2_control 工具链：ros2controlcli 与 rqt_controller_manager。"
+tags: [ros2-control, robots]
+categories: [docs ros2-control]
+series: [ros2-control-docs]
+weight: 7
+series_weight: 7
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 7. 工具：ros2controlcli 与 rqt_controller_manager
 
 ## 7.1 章节目标

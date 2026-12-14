@@ -15,7 +15,7 @@ seriesNavigation: false
 hiddenFromSearch: false
 ---
 
-> 本目录 (`content/posts/pytorch`) 下的笔记。Obsidian 中使用 `[[笔记名]]` 建立双链。
+> 本目录 (`20_Areas/pytorch`) 下的笔记。Obsidian 中使用 `「笔记名」` 建立双链。
 
 ## 全部笔记
 
@@ -34,6 +34,9 @@ hiddenFromSearch: false
 | [[PyTorch 概率分 (`torch.distributions`)]] | PyTorch 概率分布库 (`torch.distributions`) 完全指南 |
 | [[PyTorch 随机种子（Seed）全面解释]] | 系统梳理随机种子的概念与 PyTorch 实践，包括 DataLoader worker、cuDNN、不确定性算子和常见陷阱，帮助你搭建可复现实验环境。 |
 | [[Pytorch Batch Size 与学习率缩放规则]] | 详解分布式训练中 batch size 扩大时学习率的线性缩放、平方根缩放及线性+长 warmup 的推导依据与使用建议。 |
+| [[PyTorch Tensor 工具函数技术文档：创建、计算、拼接与索引]] | 张量创建、计算、拼接与索引的工具函数速查 |
+| [[PyTorch 混合精度训练技术深度解读]] | autocast、GradScaler 与 AMP 内部转换策略 |
+| [[线性层权重矩阵形状的设计考虑]] | 线性层权重矩阵形状的设计取舍 |
 
 ## 相关笔记
 

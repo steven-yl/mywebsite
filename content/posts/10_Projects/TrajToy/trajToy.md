@@ -1,3 +1,22 @@
+---
+title: "trajToy"
+subtitle: ""
+date: 2026-09-16T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "TrajToy 一维轨迹条件 DiT 项目笔记。"
+summary: "TrajToy 一维轨迹条件 DiT 项目笔记。"
+tags: [TrajToy, diffusion/flow, 项目]
+categories: [项目]
+series: []
+weight: 0
+series_weight: 0
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 基于 `ConditionalDiT1D` 的默认构造参数（`conditional_dit1d_model.py`），三个子模块的参数与维度如下。
 
 ---
@@ -56,12 +75,12 @@
 | `max_v` | `(B, 60)` | 限速值 |
 | `max_v_mask` | `(B, 60)` | |
 
-**序列长度** \(S\)（拼接后 token 数）：
+**序列长度** $S$（拼接后 token 数）：
 
-\[
+$$
 S = T_h + 4 \times \text{road\_points} + D \times N
 = T_h + 240 + D \times N
-\]
+$$
 
 （4 路道路 token：centerline + left + right + speed，各 `road_points=60`；再加 `D×N` 个 divider token。）
 

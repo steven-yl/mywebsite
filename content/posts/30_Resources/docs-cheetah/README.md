@@ -41,6 +41,8 @@ MIT Cheetah 四足机器人控制与仿真软件栈的完整技术解读。本�
 | 参数与示例 | [12-user-parameters-and-example-controllers.md](./12-user-parameters-and-example-controllers.md) | MIT_UserParameters 全表、JPos/InvDyn 示例控制器 |
 | **算法公式** | [13-algorithms-and-formulas.md](./13-algorithms-and-formulas.md) | 动力学、KF、MPC、WBC、Balance QP 数学推导与源码对照 |
 | **空间向量** | [14-spatial-vector-algebra.md](./14-spatial-vector-algebra.md) | `spatial.h` 约定、公式、API 与 CRBA/RNEA/ABA 关系 |
+| 算法覆盖 | [15-algorithm-coverage-and-implementation-status.md](./15-algorithm-coverage-and-implementation-status.md) | 论文算法 ↔ 源码实现的覆盖度与状态对照 |
+| 空间向量对照 | [朴素做法 vs Featherstone 空间向量递推.md](<./朴素做法 vs Featherstone 空间向量递推.md>) | 朴素递推与 Featherstone 空间向量递推的效率与写法对照 |
 
 ---
 
@@ -91,3 +93,30 @@ Cheetah-Software/
 *文档基于 Cheetah-Software 源码梳理，覆盖 common、robot、sim、user/MIT_Controller 全部公开 API 与核心算法。*
 
 **文档版本**：共 15 章（00–14），约 4500+ 行；涵盖动力学、估计、MPC/WBC、FSM、运行时、碰撞、参数示例、核心算法公式与空间向量代数。
+
+
+---
+
+## Obsidian 双链索引
+
+> 供 Obsidian 图谱与反向链接；上方 Markdown 相对链保留（Hugo/GitHub 可读）。
+
+| 笔记 |
+|------|
+| [[00-architecture-overview]] |
+| [[01-dynamics-and-kinematics]] |
+| [[02-leg-control-and-gait]] |
+| [[03-state-estimation]] |
+| [[04-convex-mpc]] |
+| [[05-vision-mpc-and-sparse-cmpc]] |
+| [[06-whole-body-control]] |
+| [[07-balance-controller]] |
+| [[08-fsm-and-mit-controller]] |
+| [[09-acrobatics-backflip]] |
+| [[10-robot-runtime-and-simulation]] |
+| [[11-math-collision-utilities]] |
+| [[12-user-parameters-and-example-controllers]] |
+| [[13-algorithms-and-formulas]] |
+| [[14-spatial-vector-algebra]] |
+| [[15-algorithm-coverage-and-implementation-status]] |
+| [[朴素做法 vs Featherstone 空间向量递推]] |

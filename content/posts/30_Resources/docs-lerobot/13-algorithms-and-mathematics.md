@@ -94,7 +94,7 @@ $$
 | ---------- | ------------------------------------------------------------------------------------------------------------------------- |
 | 论文         | [Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (arXiv:2304.13705)](https://arxiv.org/abs/2304.13705) |
 | 项目页        | https://tonyzhaozh.github.io/aloha                                                                                        |
-| LeRobot 文档 | [policy_act_README.md](../source/policy_act_README.md)                                                                    |
+| LeRobot 文档 | `source/policy_act_README.md` |
 | 代码         | `policies/act/modeling_act.py`                                                                                            |
 
 #### 默认超参（`ACTConfig`）

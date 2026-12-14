@@ -1,3 +1,22 @@
+---
+title: "9. 示例、测试、安装与引用"
+subtitle: ""
+date: 2026-09-16T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "bard 示例、测试、安装与引用。"
+summary: "bard 示例、测试、安装与引用。"
+tags: [bard, PyTorch, robots]
+categories: [docs bard]
+series: [bard-docs]
+weight: 9
+series_weight: 9
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 9. 示例、测试、安装与引用
 
 ---
@@ -104,9 +123,9 @@ print(T.shape, J.shape, tau.shape, M.shape, qdd_fd.shape)
 |------|----------|
 | `test_forward_kinematics.py` | FK vs Pinocchio：固定/浮基、零/随机/批、compile、batch 界限 |
 | `test_jacobian.py` | world/local、批、return pose、compile、world↔local 关系 |
-| `test_dynamics.py` | RNEA（含重力/科氏分解）、CRBA、\(M\ddot q\) 一致性、对称 SPD |
+| `test_dynamics.py` | RNEA（含重力/科氏分解）、CRBA、$M\ddot q$ 一致性、对称 SPD |
 | `test_acceleration.py` | 空间加速度 vs Pinocchio |
-| `test_autograd.py` | \(\partial M/\partial q\)、\(\partial\ddot q/\partial\tau\)、gradcheck；注明 ABA/RNEA 对 \(q\) 未支持 |
+| `test_autograd.py` | $\partial M/\partial q$、$\partial\ddot q/\partial\tau$、gradcheck；注明 ABA/RNEA 对 $q$ 未支持 |
 | `test_robot_dynamics.py` | v0.3 API：standalone vs cached；ABA–RNEA–CRBA；浮基；可选 Pinocchio ABA |
 
 资产：`tests/go2_description/`、`tests/spine.urdf`。

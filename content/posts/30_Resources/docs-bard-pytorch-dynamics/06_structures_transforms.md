@@ -1,3 +1,22 @@
+---
+title: "6. 数据结构与变换库（structures / transforms）"
+subtitle: ""
+date: 2026-09-16T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "bard 数据结构与变换库（structures / transforms）。"
+summary: "bard 数据结构与变换库（structures / transforms）。"
+tags: [bard, PyTorch, robots]
+categories: [docs bard]
+series: [bard-docs]
+weight: 6
+series_weight: 6
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 6. 数据结构与变换库（structures / transforms）
 
 > **`bard.transforms` 原理专章**（约定、公式、每个文件/函数的作用与推导）：请读 **[06b_transforms.md](06b_transforms.md)**。  
@@ -95,7 +114,7 @@
 | `to(dtype, device)` | 递归迁移 |
 | `add_child(child)` | 挂子节点 |
 | `is_end_effector()` | 无子节点 |
-| **`get_transform(theta)`** | 批量关节运动 → `Transform3d`：revolute 用 `axis_and_angle_to_matrix_33`；prismatic 用 \(\theta a\)；再 **`offset.compose(motion)`**（即 `offset @ motion`） |
+| **`get_transform(theta)`** | 批量关节运动 → `Transform3d`：revolute 用 `axis_and_angle_to_matrix_33`；prismatic 用 $\theta a$；再 **`offset.compose(motion)`**（即 `offset @ motion`） |
 | `find_by_name(target_name)` | DFS |
 | `get_all_frames()` | DFS 列表（含自身） |
 | `count_joints(exclude_fixed=True)` | 子树关节数 |
@@ -110,7 +129,7 @@
 | 文件 | 一句话作用 |
 |------|------------|
 | `transform3d.py` | 批量 SE(3) 对象：左乘 `compose`、解析逆、变换点/法向 |
-| `so3.py` | \(\mathfrak{so}(3)\) hat、exp/log、测地角 |
+| `so3.py` | $\mathfrak{so}(3)$ hat、exp/log、测地角 |
 | `rotation_conversions.py` | 四元数/欧拉/轴角/6D/URDF sxyz 互转；关节 Rodrigues |
 | `math.py` | 四元数距离、SLERP、可反传 `acos` 外推 |
 | `perturbation.py` | 标称位姿附近高斯扰动采样 |

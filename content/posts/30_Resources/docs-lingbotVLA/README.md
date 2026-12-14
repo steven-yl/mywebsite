@@ -37,9 +37,9 @@ featuredImagePreview: ""
 
 **相关已有文档：**
 
-- [Training Configuration Guide](../config/config.md) / [configs/vla/Training_Config.md](../../configs/vla/Training_Config.md)
-- [Custom Data Guide](../../lingbotvla/data/vla_data/README.md)
-- [RoboTwin 实验说明](../../experiment/robotwin/README.md)
+- Training Configuration Guide：`config/config.md` / `configs/vla/Training_Config.md`
+- `lingbotvla/data/vla_data/README.md`（Custom Data Guide）
+- RoboTwin 实验说明：`experiment/robotwin/README.md`
 - [技术报告 PDF](../../assets/LingBot-VLA.pdf) / [ArXiv:2601.18692](https://arxiv.org/abs/2601.18692)
 
 ---
@@ -226,5 +226,23 @@ server = LingbotVLAServer(path_to_pi_model="output/checkpoints/.../hf_ckpt")
 
 1. **入门**：本页 → [01-architecture-overview.md](./01-architecture-overview.md) → [08-configuration-reference.md](./08-configuration-reference.md)
 2. **算法深入**：[02-flow-matching-algorithms.md](./02-flow-matching-algorithms.md) → [03-core-model-modules.md](./03-core-model-modules.md)
-3. **数据定制**：[05-data-pipeline.md](./05-data-pipeline.md) + [Custom Data Guide](../../lingbotvla/data/vla_data/README.md)
+3. **数据定制**：[05-data-pipeline.md](./05-data-pipeline.md) + `lingbotvla/data/vla_data/README.md`（Custom Data Guide）
 4. **上线部署**：[07-deployment-evaluation.md](./07-deployment-evaluation.md)
+
+
+---
+
+## Obsidian 双链索引
+
+> 供 Obsidian 图谱与反向链接；上方 Markdown 相对链保留（Hugo/GitHub 可读）。
+
+| 笔记 |
+|------|
+| [[01-architecture-overview]] |
+| [[02-flow-matching-algorithms]] |
+| [[03-core-model-modules]] |
+| [[04-vision-and-depth]] |
+| [[05-data-pipeline]] |
+| [[06-training-system]] |
+| [[07-deployment-evaluation]] |
+| [[08-configuration-reference]] |

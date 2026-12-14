@@ -1,3 +1,22 @@
+---
+title: "4. controller_manager 技术详解"
+subtitle: ""
+date: 2026-12-08T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "ros2_control 的 controller_manager 技术详解。"
+summary: "ros2_control 的 controller_manager 技术详解。"
+tags: [ros2-control, robots]
+categories: [docs ros2-control]
+series: [ros2-control-docs]
+weight: 4
+series_weight: 4
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 4. controller_manager 技术详解
 
 ## 4.1 章节目标与边界

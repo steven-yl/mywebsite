@@ -1,3 +1,22 @@
+---
+title: "8. 性能优化、Triton 与 Autograd"
+subtitle: ""
+date: 2026-09-16T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "bard 性能优化、Triton 与 Autograd 支持。"
+summary: "bard 性能优化、Triton 与 Autograd 支持。"
+tags: [bard, PyTorch, robots]
+categories: [docs bard]
+series: [bard-docs]
+weight: 8
+series_weight: 8
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 8. 性能优化、Triton 与 Autograd
 
 ---
@@ -18,14 +37,14 @@
 
 ## 1. 性能问题从何而来
 
-Featherstone 递归在算法上是 \(O(n)\)，但在 GPU 上：
+Featherstone 递归在算法上是 $O(n)$，但在 GPU 上：
 
 1. **深度串行** 限制占用率；
-2. **大量小矩阵**（\(4\times4\), \(6\times6\)）导致 kernel 启动开销 ≫ 算术；
+2. **大量小矩阵**（$4\times4$, $6\times6$）导致 kernel 启动开销 ≫ 算术；
 3. **重复遍历**：同一步既要 FK 又要 RNEA 时，朴素实现会把树走多遍；
 4. **逐环境循环**（Pinocchio-in-PyTorch）引入 CPU 同步与 H2D/D2H。
 
-bard 针对 1–3 做结构优化，针对 4 用 batch-first 张量一次算完 \(B\) 个环境。
+bard 针对 1–3 做结构优化，针对 4 用 batch-first 张量一次算完 $B$ 个环境。
 
 ---
 
@@ -34,7 +53,7 @@ bard 针对 1–3 做结构优化，针对 4 用 batch-first 张量一次算完 
 | # | 技术 | 主要受益算法 |
 |---|------|----------------|
 | 1 | 分层惰性缓存 | 任意子集调用 |
-| 2 | Rodrigues 无 matmul 关节变换 | 全部依赖 \(T_{\mathrm{pc}}\) 的路径 |
+| 2 | Rodrigues 无 matmul 关节变换 | 全部依赖 $T_{\mathrm{pc}}$ 的路径 |
 | 3 | 树深度层级并行 | 速度/加速度前向 |
 | 4 | 雅可比列直接构造 | Jacobian |
 
@@ -61,7 +80,7 @@ bard 针对 1–3 做结构优化，针对 4 用 batch-first 张量一次算完 
 
 ### 3.2 为何动力学难 compile
 
-树循环 + 极小 \(6\times6\) 乘积：Triton 自动融合可能造成 **寄存器溢出**。论文报告在 L4 等带宽较小的 GPU 上，对动力学开 `torch.compile` 甚至可能 **慢于** eager，而 H200 上收益有限。运动学则以 elementwise Rodrigues 为主，compile 融合收益稳定。
+树循环 + 极小 $6\times6$ 乘积：Triton 自动融合可能造成 **寄存器溢出**。论文报告在 L4 等带宽较小的 GPU 上，对动力学开 `torch.compile` 甚至可能 **慢于** eager，而 H200 上收益有限。运动学则以 elementwise Rodrigues 为主，compile 融合收益稳定。
 
 ### 3.3 建议
 
@@ -117,11 +136,11 @@ $$
 
 | 目标梯度 | 路径 | 状态 |
 |----------|------|------|
-| \(\partial M / \partial q\) | `update_kinematics(q)` → `crba()` | ✅ |
-| \(\partial \ddot q / \partial \tau\) | `aba(tau)` | ✅ |
-| \(\partial \tau / \partial \ddot q\) | `rnea(qdd)` | ✅ |
-| \(\partial(\mathrm{ABA})/\partial q\) | — | ❌ 尚未支持 |
-| \(\partial(\mathrm{RNEA})/\partial q\) | — | ❌ 尚未支持 |
+| $\partial M / \partial q$ | `update_kinematics(q)` → `crba()` | ✅ |
+| $\partial \ddot q / \partial \tau$ | `aba(tau)` | ✅ |
+| $\partial \tau / \partial \ddot q$ | `rnea(qdd)` | ✅ |
+| $\partial(\mathrm{ABA})/\partial q$ | — | ❌ 尚未支持 |
+| $\partial(\mathrm{RNEA})/\partial q$ | — | ❌ 尚未支持 |
 
 ### 机制
 
@@ -171,7 +190,7 @@ print(q.grad.shape)  # (2, nq)
 
 Isaac Lab AMP、11-DoF 脊柱四足、4096 环境：相对 Pinocchio **8.5×**，相对 ADAM **2.0×**（论文 §4.4）。
 
-数值：float64 下 FK/J 近机器精度；RNEA/CRBA \(\lesssim 10^{-13}\)；ABA 可到 \(10^{-10}\) 量级最大绝对误差（五机型表）。
+数值：float64 下 FK/J 近机器精度；RNEA/CRBA $\lesssim 10^{-13}$；ABA 可到 $10^{-10}$ 量级最大绝对误差（五机型表）。
 
 ---
 

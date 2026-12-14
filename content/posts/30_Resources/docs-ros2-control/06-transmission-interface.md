@@ -1,3 +1,22 @@
+---
+title: "6. transmission_interface 技术详解"
+subtitle: ""
+date: 2026-12-08T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "ros2_control 的 transmission_interface 技术详解。"
+summary: "ros2_control 的 transmission_interface 技术详解。"
+tags: [ros2-control, robots]
+categories: [docs ros2-control]
+series: [ros2-control-docs]
+weight: 6
+series_weight: 6
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 6. transmission_interface 技术详解
 
 ## 6.1 章节目标与边界

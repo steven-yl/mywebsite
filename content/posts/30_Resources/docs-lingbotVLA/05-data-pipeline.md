@@ -286,5 +286,5 @@ batch = {
 ## 5.11 相关链接
 
 - [LeRobot v3.0 转换脚本](https://github.com/huggingface/lerobot/blob/v0.4.2/src/lerobot/datasets/v30/convert_dataset_v21_to_v30.py)
-- [项目 Custom Data Guide](../../lingbotvla/data/vla_data/README.md)
+- `lingbotvla/data/vla_data/README.md`（项目 Custom Data Guide）
 - [GM-100 数据集](https://huggingface.co/datasets/robbyant/gm100)

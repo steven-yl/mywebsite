@@ -43,9 +43,9 @@ featuredImagePreview: ""
 
 | 文件 | 说明 |
 |------|------|
-| [config/lingbotvla_config_doc.md](./config/lingbotvla_config_doc.md) | 配置参数完整字段表（dataclass 级别） |
-| [../configs/vla/Training_Config.md](../configs/vla/Training_Config.md) | 训练配置实操指南 |
-| [../lingbotvla/data/vla_data/README.md](../lingbotvla/data/vla_data/README.md) | 自定义数据集构建指南 |
+| `config/lingbotvla_config_doc.md` | 配置参数完整字段表（dataclass 级别） |
+| `configs/vla/Training_Config.md` | 训练配置实操指南 |
+| `lingbotvla/data/vla_data/README.md` | 自定义数据集构建指南 |
 
 ---
 
@@ -85,3 +85,22 @@ featuredImagePreview: ""
 | **LingBot-VLA 2.0** | Qwen3-VL-4B | MoE Action Expert + Dual-Query 蒸馏 + 55 维统一动作空间 |
 
 本仓库默认面向 **LingBot-VLA 2.0**（`config_key: LingbotVLAV2Config`）。
+
+
+---
+
+## Obsidian 双链索引
+
+> 供 Obsidian 图谱与反向链接；上方 Markdown 相对链保留（Hugo/GitHub 可读）。
+
+| 笔记 |
+|------|
+| [[00-overview]] |
+| [[01-model-architecture]] |
+| [[02-flow-matching]] |
+| [[03-dual-query-distillation]] |
+| [[04-data-pipeline]] |
+| [[05-training-system]] |
+| [[06-inference-deployment]] |
+| [[07-configuration]] |
+| [[08-references]] |

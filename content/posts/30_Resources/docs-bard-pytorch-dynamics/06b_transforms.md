@@ -1,3 +1,22 @@
+---
+title: "6b. bard.transforms 深读：原理、作用与全 API"
+subtitle: ""
+date: 2026-09-16T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "bard.transforms 深读：原理、作用与全 API。"
+summary: "bard.transforms 深读：原理、作用与全 API。"
+tags: [bard, PyTorch, robots]
+categories: [docs bard]
+series: [bard-docs]
+weight: 6.5
+series_weight: 6.5
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 6b. `bard.transforms` 深读：原理、作用与全 API
 
 本章专门解读 `bard/transforms/`。该包是刚体位姿的数学与工程底座：解析 URDF、构造关节运动、以及与 PyBullet/RViz 等工具互操作时都会用到。动力学热路径（RNEA 等）在 `Model` 构建后主要走预计算 Rodrigues，但**语义与约定仍由本包定义**。
@@ -49,7 +68,7 @@
 ### 不负责什么
 
 - 不负责运动学树拓扑（→ `structures` / `Chain`）
-- 不负责空间速度伴随 \(6\times6\)（→ `core/utils.spatial_adjoint_*`）
+- 不负责空间速度伴随 $6\times6$（→ `core/utils.spatial_adjoint_*`）
 - 不负责 RNEA/CRBA 热路径中的关节变换（→ `Model` 预计算 Rodrigues）
 
 ---
@@ -130,7 +149,7 @@ $$
 t1.compose(t2)  # 矩阵： mat = t1._matrix @ t2._matrix
 ```
 
-含义：先应用 `t1`，再应用 `t2`（对列向量 \(p\mapsto T_2 T_1 p\) 时要注意阅读顺序；在机器人 FK 中常用：
+含义：先应用 `t1`，再应用 `t2`（对列向量 $p\mapsto T_2 T_1 p$ 时要注意阅读顺序；在机器人 FK 中常用：
 
 $$
 {}^{0}T_{\mathrm{child}} = {}^{0}T_{\mathrm{parent}}\, T_{\mathrm{pc}}
@@ -166,7 +185,7 @@ $$
 \mathrm{SO}(3)=\{R\in\mathbb{R}^{3\times3}: R^\top R=I,\ \det R=1\}.
 $$
 
-李代数 \(\mathfrak{so}(3)\) 与 \(\mathbb{R}^3\) 通过 **hat 算子** 同构：
+李代数 $\mathfrak{so}(3)$ 与 $\mathbb{R}^3$ 通过 **hat 算子** 同构：
 
 $$
 \omega^\wedge = [\omega]_{\times}
@@ -184,7 +203,7 @@ $$
 
 ### 4.2 Rodrigues / 指数映射
 
-轴 \(\hat a\)、角 \(\theta\)，或 \(\omega=\theta\hat a\)：
+轴 $\hat a$、角 $\theta$，或 $\omega=\theta\hat a$：
 
 $$
 R = \exp([\omega]_{\times})
@@ -192,13 +211,13 @@ R = \exp([\omega]_{\times})
 + \frac{1-\cos\theta}{\theta^2}[\omega]_{\times}^2.
 $$
 
-实现：`so3_exp_map(log_rot)`，内部 `_so3_exp_map` 还返回 \(\theta,[\omega]_{\times},[\omega]_{\times}^2\) 供复用。
+实现：`so3_exp_map(log_rot)`，内部 `_so3_exp_map` 还返回 $\theta,[\omega]_{\times},[\omega]_{\times}^2$ 供复用。
 
-奇点：\(\theta\to 0\) 时用 `eps` 夹紧范数，避免除零。
+奇点：$\theta\to 0$ 时用 `eps` 夹紧范数，避免除零。
 
 ### 4.3 对数映射
 
-由 \(R\) 恢复轴角向量：
+由 $R$ 恢复轴角向量：
 
 $$
 \theta = \arccos\Big(\frac{\mathrm{tr}(R)-1}{2}\Big),\quad
@@ -210,7 +229,7 @@ $$
 
 ### 4.4 SE(3)
 
-刚体位姿群，元素即齐次 \(T\)。逆：
+刚体位姿群，元素即齐次 $T$。逆：
 
 $$
 T^{-1}
@@ -234,7 +253,7 @@ $$
 
 | 参数 | 作用 |
 |------|------|
-| `default_batch_size` | 无 matrix/rot/pos 时生成若干恒等 \(I_4\) |
+| `default_batch_size` | 无 matrix/rot/pos 时生成若干恒等 $I_4$ |
 | `dtype` / `device` | 张量类型与设备 |
 | `matrix` | `(4,4)` 或 `(N,4,4)` 直接给定 |
 | `rot` | `(...,3,3)` 矩阵，或 `(...,4)` wxyz 四元数，或 `(...,3)` 欧拉（XYZ） |
@@ -246,7 +265,7 @@ $$
 
 | 方法 | 作用 |
 |------|------|
-| `__len__` | batch 大小 \(N\) |
+| `__len__` | batch 大小 $N$ |
 | `__getitem__` | 取子集 → 新 `Transform3d` |
 | `get_matrix()` | 返回 `_matrix`，`(N,4,4)` |
 | `__repr__` | 打印为 quat(wxyz) + pos |
@@ -258,7 +277,7 @@ M \leftarrow M\, M_{\mathrm{other}}
 \quad\text{（对每个 other 依次左积右矩阵）}.
 $$
 
-广播：`len(t1)==1` 与 `len(t2)==N` 时可得到长度 \(N\)（`_broadcast_bmm`）。
+广播：`len(t1)==1` 与 `len(t2)==N` 时可得到长度 $N$（`_broadcast_bmm`）。
 
 **典型用法（关节）**：
 
@@ -279,20 +298,20 @@ SE(3) 解析逆；`invert_composed` 参数保留兼容，**当前忽略**。
 
 ### 5.6 `transform_points`
 
-1. 点变齐次：\([x,y,z,1]\)
-2. 右乘 \(T^\top\)（行向量约定）
+1. 点变齐次：$[x,y,z,1]$
+2. 右乘 $T^\top$（行向量约定）
 3. 用第 4 分量归一化（仿射；纯刚体时为 1）
 4. `eps` 可夹紧分母，避免除零
 
-`batch_to_batch=True`：第 \(i\) 个变换只作用第 \(i\) 组点（一对一），否则广播「每个变换作用全部点」。
+`batch_to_batch=True`：第 $i$ 个变换只作用第 $i$ 组点（一对一），否则广播「每个变换作用全部点」。
 
 ### 5.7 `transform_normals`
 
-法向不是点：平移不变，旋转用 \((R^{-1})^\top = R\)（正交时）。实现取 `inverse()` 的旋转块再转置作用，兼容含缩放时的更一般情形（与 `Scale` 组合时法向用逆转置是正确的）。
+法向不是点：平移不变，旋转用 $(R^{-1})^\top = R$（正交时）。实现取 `inverse()` 的旋转块再转置作用，兼容含缩放时的更一般情形（与 `Scale` 组合时法向用逆转置是正确的）。
 
 ### 5.8 `transform_shape_operator`
 
-Weingarten 映射 / SDF Hessian 一类 \(3\times3\) 对称算子：
+Weingarten 映射 / SDF Hessian 一类 $3\times3$ 对称算子：
 
 $$
 S' = (R^{-1})^\top\, S\, R^{-1}.
@@ -322,7 +341,7 @@ T = Transform3d().scale(0.5).translate(1, 0, 0).rotate(R)
 
 ### 5.11 广播行为（为何重要）
 
-单个工具坐标系变换 \(N\) 个点、或 \(N\) 个关节角共享同一 `offset` 时，broadcast 避免显式 `expand`，与批机器人状态自然对齐。
+单个工具坐标系变换 $N$ 个点、或 $N$ 个关节角共享同一 `offset` 时，broadcast 避免显式 `expand`，与批机器人状态自然对齐。
 
 ---
 
@@ -351,11 +370,11 @@ $$
 - `R` 为 `(...,3,3)` / wxyz / XYZ 欧拉
 - 可选正交性检查（`orthogonal_tol`，失败则 warning）
 
-逆：\(R^\top\)（假定真旋转）。
+逆：$R^\top$（假定真旋转）。
 
 ### 6.4 `RotateAxisAngle(angle, axis, degrees=True)`
 
-绕坐标轴 `"X"|"Y"|"Z"` 的单轴旋转；默认角度单位为 **度**（与许多图形 API 一致）。内部用 `_axis_angle_rotation` 生成 \(R\) 再交给 `Rotate`。
+绕坐标轴 `"X"|"Y"|"Z"` 的单轴旋转；默认角度单位为 **度**（与许多图形 API 一致）。内部用 `_axis_angle_rotation` 生成 $R$ 再交给 `Rotate`。
 
 **作用**：快速构造基本旋转；机器人关节更常用任意轴的 `axis_and_angle_to_matrix_33`。
 
@@ -369,17 +388,17 @@ $$
 
 ### 7.2 `so3_exp_map` / `_so3_exp_map`
 
-输入 `log_rot`：`(N,3)`，\(\|\omega\|=\theta\)。  
-输出 \(R\)；helper 额外返回中间量，避免重复算 skew。
+输入 `log_rot`：`(N,3)`，$\|\omega\|=\theta$。  
+输出 $R$；helper 额外返回中间量，避免重复算 skew。
 
 **作用**：
 
-- 在切空间优化旋转（更新 \(\omega\leftarrow\omega-\eta g\)，再 `exp`）
+- 在切空间优化旋转（更新 $\omega\leftarrow\omega-\eta g$，再 `exp`）
 - 与轴角扰动、卡尔曼姿态滤波等衔接
 
 ### 7.3 `so3_log_map`
 
-\(R\mapsto\omega\)。奇点在 \(R\approx I\)（小角）用 `eps` 处理。
+$R\mapsto\omega$。奇点在 $R\approx I$（小角）用 `eps` 处理。
 
 ### 7.4 `so3_rotation_angle` / `so3_relative_angle`
 
@@ -389,26 +408,26 @@ $$
 \cos\phi = \frac{\mathrm{tr}(R)-1}{2}.
 $$
 
-相对角：对 \(R_1 R_2^\top\) 再求角——即 SO(3) **测地距离**。
+相对角：对 $R_1 R_2^\top$ 再求角——即 SO(3) **测地距离**。
 
 `cos_angle=True` 可只返回余弦，避开 `acos` 不稳定。  
-`cos_bound` 触发 `acos_linear_extrapolation`，保证 \(\phi\to 0,\pi\) 附近梯度有限。
+`cos_bound` 触发 `acos_linear_extrapolation`，保证 $\phi\to 0,\pi$ 附近梯度有限。
 
-**作用**：姿态误差损失 \(\phi^2\)、判定两帧是否接近、评估轨迹误差。
+**作用**：姿态误差损失 $\phi^2$、判定两帧是否接近、评估轨迹误差。
 
 ---
 
 ## 8. rotation_conversions.py：旋转表示全家桶
 
-文件头明确：**返回的矩阵按列向量** \(Rp\) 使用。
+文件头明确：**返回的矩阵按列向量** $Rp$ 使用。
 
 ### 8.1 为何需要这么多表示？
 
 | 表示 | 优点 | 缺点 | 在 bard 中的角色 |
 |------|------|------|------------------|
-| 旋转矩阵 \(3\times3\) | 直接乘点、无奇异 | 9 参数 + 正交约束 | FK 内部、`Transform3d` |
-| 四元数 wxyz | 4 参数、插值友好 | 双盖（\(q\sim -q\)） | 浮基 \(q\)、互操作 |
-| 轴角 / Rodrigues | 3 参数、直观 | \(2\pi\) 周期、小角需小心 | 关节 revolute、`so3_*` |
+| 旋转矩阵 $3\times3$ | 直接乘点、无奇异 | 9 参数 + 正交约束 | FK 内部、`Transform3d` |
+| 四元数 wxyz | 4 参数、插值友好 | 双盖（$q\sim -q$） | 浮基 $q$、互操作 |
+| 轴角 / Rodrigues | 3 参数、直观 | $2\pi$ 周期、小角需小心 | 关节 revolute、`so3_*` |
 | 欧拉角 | 人类可读、URDF rpy | 万向节锁 | URDF origin |
 | 6D（Zhou） | 神经网络连续、无归一化 | 冗余 | 学习式姿态头 |
 | SE(3) 9D | 6D 旋转+平移 | 同上 | 位姿回归扁平化 |
@@ -424,10 +443,10 @@ q_a\otimes q_b
 \quad\text{（} \texttt{quaternion\_raw\_multiply}\text{）}
 $$
 
-`quaternion_multiply` = raw + `standardize_quaternion`（强制 \(w\ge 0\)，消双盖歧义）。
+`quaternion_multiply` = raw + `standardize_quaternion`（强制 $w\ge 0$，消双盖歧义）。
 
-`quaternion_invert`：单位四元数共轭 \((w,-x,-y,-z)\)。  
-`quaternion_apply`：\(p\mapsto q\, p\, q^{-1}\)（把点当纯虚四元数）。
+`quaternion_invert`：单位四元数共轭 $(w,-x,-y,-z)$。  
+`quaternion_apply`：$p\mapsto q\, p\, q^{-1}$（把点当纯虚四元数）。
 
 ### 8.3 欧拉角
 
@@ -440,9 +459,9 @@ $$
 
 **分离轴与角**（推荐，快）：
 
-- `axis_and_angle_to_matrix_33(axis, theta)` → \(3\times3\) Rodrigues  
+- `axis_and_angle_to_matrix_33(axis, theta)` → $3\times3$ Rodrigues  
 - `axis_and_angle_to_matrix_44` → 齐次  
-- `axis_and_d_to_pris_matrix(axis, d)` → 沿轴平移的 \(4\times4\)
+- `axis_and_d_to_pris_matrix(axis, d)` → 沿轴平移的 $4\times4$
 
 显式 Rodrigues 分量形式（与实现一致）：
 
@@ -453,15 +472,15 @@ R_{01} &= k_x k_y(1-c) - k_z s,\quad \ldots
 \end{aligned}
 $$
 
-其中 \(c=\cos\theta,\ s=\sin\theta,\ k=\hat a\)。
+其中 $c=\cos\theta,\ s=\sin\theta,\ k=\hat a$。
 
-**耦合轴角向量** \(\omega=\theta\hat a\)：
+**耦合轴角向量** $\omega=\theta\hat a$：
 
 - `axis_angle_to_quaternion` / `quaternion_to_axis_angle`
 - `matrix_to_axis_angle`
 - `axis_angle_to_matrix`：**已 Deprecated**（经四元数，更慢；请用 `axis_and_angle_to_matrix_33`）
 
-小角时 `sin(θ/2)/θ` 用泰勒 \(1/2 - \theta^2/48\)，保证可微稳定。
+小角时 `sin(θ/2)/θ` 用泰勒 $1/2 - \theta^2/48$，保证可微稳定。
 
 ### 8.5 随机旋转
 
@@ -470,7 +489,7 @@ $$
 
 ### 8.6 6D 与 SE(3) 9D
 
-`rotation_6d_to_matrix` / `matrix_to_rotation_6d`：Zhou et al. CVPR 2019——用 \(R\) 的前两列经 Gram-Schmidt 恢复正交阵，避免四元数归一化导致的不连续。
+`rotation_6d_to_matrix` / `matrix_to_rotation_6d`：Zhou et al. CVPR 2019——用 $R$ 的前两列经 Gram-Schmidt 恢复正交阵，避免四元数归一化导致的不连续。
 
 `matrix44_to_se3_9d` / `se3_9d_to_matrix44`：6D 旋转 + 3 平移 → 扁平 9 维，便于 MLP。
 
@@ -486,7 +505,7 @@ $$
 
 ### 9.1 `quaternion_angular_distance`
 
-单位四元数夹角（考虑双盖，用 \(|q_1\cdot q_2|\)）：
+单位四元数夹角（考虑双盖，用 $|q_1\cdot q_2|$）：
 
 $$
 \theta = 2\,\mathrm{atan2}\big(\sqrt{1-c^2},\, c\big),\quad c=|q_1\cdot q_2|.
@@ -498,15 +517,15 @@ $$
 
 ### 9.2 `quaternion_close`
 
-判据 \(1-(q_1\cdot q_2)^2 < \varepsilon\)（等价于小角）。  
+判据 $1-(q_1\cdot q_2)^2 < \varepsilon$（等价于小角）。  
 **作用**：数值短路、测试断言。
 
 ### 9.3 `quaternion_slerp`
 
 球面线性插值（Shoemake）：
 
-1. 若 \(q_1\cdot q_2<0\)，翻转 \(q_2\leftarrow -q_2\)（同一半球，最短弧）
-2. 若几乎平行 → 线性插值（避免 \(\sin\theta\approx 0\)）
+1. 若 $q_1\cdot q_2<0$，翻转 $q_2\leftarrow -q_2$（同一半球，最短弧）
+2. 若几乎平行 → 线性插值（避免 $\sin\theta\approx 0$）
 3. 否则
 
 $$
@@ -517,7 +536,7 @@ $$
 
 ### 9.4 `acos_linear_extrapolation`
 
-\(\arccos\) 在 \(\pm 1\) 处导数发散。对超出 `(-bound,bound)` 的输入，用一阶泰勒外推：
+$\arccos$ 在 $\pm 1$ 处导数发散。对超出 `(-bound,bound)` 的输入，用一阶泰勒外推：
 
 $$
 \arccos(x)\approx \arccos(x_0)+\arccos'(x_0)(x-x_0),
@@ -532,16 +551,16 @@ $$
 
 ### `sample_perturbations(...)`
 
-在标称 \(T=\{R,t\}\) 附近独立采样旋转与平移噪声：
+在标称 $T=\{R,t\}$ 附近独立采样旋转与平移噪声：
 
-1. \(\theta\sim\mathcal{N}(0,\sigma_{\mathrm{rad}}^2)\)
+1. $\theta\sim\mathcal{N}(0,\sigma_{\mathrm{rad}}^2)$
 2. 轴：给定 `axis_of_rotation`，或球面均匀随机单位向量
-3. \(\Delta R = \mathrm{Rodrigues}(\hat a,\theta)\)
-4. \(R' = \Delta R\, R\)（左乘扰动量）
-5. \(t' = t + \Delta t,\ \Delta t\sim\mathcal{N}(0,\sigma_t^2 I)\)
-6. 若指定轴且 `translation_perpendicular_to_axis_of_rotation`：去掉 \(\Delta t\) 沿轴分量（模拟「绕轴转 + 径向/切向抖」）
+3. $\Delta R = \mathrm{Rodrigues}(\hat a,\theta)$
+4. $R' = \Delta R\, R$（左乘扰动量）
+5. $t' = t + \Delta t,\ \Delta t\sim\mathcal{N}(0,\sigma_t^2 I)$
+6. 若指定轴且 `translation_perpendicular_to_axis_of_rotation`：去掉 $\Delta t$ 沿轴分量（模拟「绕轴转 + 径向/切向抖」）
 
-返回 `(num_perturbations, 4, 4)`，**不保证包含原 \(T\)**。
+返回 `(num_perturbations, 4, 4)`，**不保证包含原 $T$**。
 
 **作用**：
 
@@ -577,7 +596,7 @@ Chain 构建
 | 需求 | 用 transforms | 用 core.utils |
 |------|---------------|---------------|
 | 解析期位姿对象、点变换、SLERP | ✅ | |
-| 批处理伴随 \(\mathrm{Ad}_T\)、空间叉积 | | ✅ |
+| 批处理伴随 $\mathrm{Ad}_T$、空间叉积 | | ✅ |
 | 浮基 quat→R 极致快路径 | 可用 `quaternion_to_matrix` | 更常用 `quat_to_rotmat_fast` |
 
 ---

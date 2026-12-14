@@ -1,3 +1,22 @@
+---
+title: "FlashSAC 项目技术解读"
+subtitle: ""
+date: 2026-09-16T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "FlashSAC 项目技术解读索引：架构、算法、实现、训练与环境适配。"
+summary: "FlashSAC 项目技术解读索引。"
+tags: [FlashSAC, RL, robots]
+categories: [docs FlashSAC]
+series: [flashsac-docs]
+weight: 0
+series_weight: 0
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # FlashSAC 项目技术解读
 
 > 面向代码版本：当前工作区（2026-07-20）；范围覆盖 `train.py`、`play_isaaclab.py`、`flash_rl/`、`configs/`、`scripts/` 与实验结果目录。本文档描述的是**仓库当前实现**；论文结论与代码行为不完全相同时会特别注明。
@@ -51,3 +70,20 @@ flowchart LR
 - IsaacLab 与 Genesis 将训练、评估、录像指向同一实例；IsaacLab `render()` 未实现。因此默认训练入口若请求录像会失败，需禁用录像或改用专用播放脚本。
 - `truncated` 会截断 n-step 累积，但 critic bootstrap mask 只读 `terminated`：时间限制可 bootstrap，这是刻意区分 MDP 终止与外部截断的常见做法。
 
+
+
+---
+
+## Obsidian 双链索引
+
+> 供 Obsidian 图谱与反向链接；上方 Markdown 相对链保留（Hugo/GitHub 可读）。
+
+| 笔记 |
+|------|
+| [[01-overview]] |
+| [[02-algorithm]] |
+| [[03-implementation]] |
+| [[04-training-and-data]] |
+| [[05-environments]] |
+| [[06-api-reference]] |
+| [[07-references]] |

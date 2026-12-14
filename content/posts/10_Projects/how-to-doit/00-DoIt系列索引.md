@@ -15,7 +15,7 @@ seriesNavigation: false
 hiddenFromSearch: false
 ---
 
-> 本目录 (`content/posts/how-to-doit`) 下的笔记。Obsidian 中使用 `[[笔记名]]` 建立双链。
+> 本目录 (`10_Projects/how-to-doit`) 下的笔记。Obsidian 中使用 `「笔记名」` 建立双链。
 
 ## 全部笔记
 

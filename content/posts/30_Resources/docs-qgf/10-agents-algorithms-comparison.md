@@ -756,7 +756,7 @@ Actor 损失：BC flow + 最大熵 RL on latent space。
 | EDP | $\lambda \|v-\cdot\|^2 - Q(s, x_t+(1-t)v)$ |
 | FQL | $\mathcal{L}_{\text{bc}} + \alpha \mathcal{L}_{\text{distill}} - Q(s, \pi_{\text{1step}})$ |
 | QAM | $\mathcal{L}_{\text{BC}} + \mathcal{L}_{\text{adj match}}(g_t)$ |
-| IQL AWR | $-\mathbb{E}[e^{(Q-V)/\beta} \log \pi(a|s)]$ |
+| IQL AWR | $-\mathbb{E}[e^{(Q-V)/\beta} \log \pi(a\vert s)]$ |
 | CFGRL infer | $v = v_u + w(v_c - v_u)$ |
 | GradStep | $a_1 = \text{BC-ODE}(a_0);\; a \leftarrow a + \alpha \nabla Q$ |
 | IFQL infer | $a = \arg\max_{a_i \sim \pi_{\text{BC}}} Q(s, a_i)$ |

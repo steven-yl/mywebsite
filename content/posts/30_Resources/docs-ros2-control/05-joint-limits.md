@@ -1,3 +1,22 @@
+---
+title: "5. joint_limits 技术详解"
+subtitle: ""
+date: 2026-12-08T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "ros2_control 的 joint_limits 技术详解。"
+summary: "ros2_control 的 joint_limits 技术详解。"
+tags: [ros2-control, robots]
+categories: [docs ros2-control]
+series: [ros2-control-docs]
+weight: 5
+series_weight: 5
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 5. joint_limits 技术详解
 
 ## 5.1 章节目标与边界

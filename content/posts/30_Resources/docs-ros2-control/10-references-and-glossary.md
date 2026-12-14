@@ -1,3 +1,22 @@
+---
+title: "10. 参考文献、开源生态与术语表"
+subtitle: ""
+date: 2026-12-08T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "ros2_control 参考文献、开源生态与术语表。"
+summary: "ros2_control 参考文献、开源生态与术语表。"
+tags: [ros2-control, robots]
+categories: [docs ros2-control]
+series: [ros2-control-docs]
+weight: 10
+series_weight: 10
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 10. 参考文献、开源生态与术语表
 
 ## 10.1 官方与源码

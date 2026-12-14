@@ -183,9 +183,9 @@ stable_train_steps: 100000   # 之后使用 decayed norm
 
 ### 5.5.1 全局批大小
 
-\[
+$$
 B_{\text{global}} = B_{\text{micro}} \times N_{\text{GPU}} \times G_{\text{accum}}
-\]
+$$
 
 ```yaml
 micro_batch_size: 1

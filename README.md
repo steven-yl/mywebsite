@@ -1,80 +1,56 @@
-# [mywebsite](https://steven-yl.github.io/mywebsite/)
+# mywebsite
 
-基于 Hugo + DoIt 主题的个人站点。
+[在线站点](https://steven-yl.github.io/mywebsite/)，基于 Hugo 和 DoIt 主题，默认语言为简体中文。
 
----
+## 环境要求
 
-## Hugo 常用指令（带说明）
+- Hugo Extended `0.157.0`（与当前 GitHub Actions 工作流保持一致）。
+- Dart Sass；站点构建工作流会安装它。
+- DoIt 主题。CI 会递归检出 Git 子模块；若本地主题未检出，请先检查仓库的子模块配置与状态。
 
-### 本地预览
-
-| 指令 | 说明 |
-|------|------|
-| `hugo serve` | 启动开发服务器，默认 `http://localhost:1313`，修改内容会热重载。 |
-| `hugo serve -e production` | 以 **production** 环境运行，与正式构建一致（会应用 production 的 config、不包含 draft 等）。 |
-| `hugo serve --disableFastRender` | 关闭“快速渲染”：每次改动后完整重建，避免模板/资源缓存导致页面不更新。 |
-| `hugo serve --cleanDestinationDir` | 每次启动前**清空** `public/`（或 `--destination` 指定目录），避免旧文件残留。 |
-| `hugo serve -D` | 同时渲染 **draft** 文章（`draft: true` 的也会显示）。 |
-| `hugo serve -b https://example.com` | 指定 **baseURL**，影响 canonical、绝对链接等。 |
-
-**常用组合**（开发时看到最新效果、避免缓存问题）：
+## 本地预览
 
 ```bash
-hugo serve --disableFastRender --cleanDestinationDir
+hugo server
 ```
 
-**生产环境预览**（与部署结果一致）：
+默认访问 `http://localhost:1313`。草稿文章也要预览时：
 
 ```bash
-hugo serve -e production --cleanDestinationDir
+hugo server --buildDrafts
 ```
 
----
-
-### 构建与部署
-
-| 指令 | 说明 |
-|------|------|
-| `hugo` | 构建站点到默认目录 `public/`，不包含 draft、过期与未来日期的文章。 |
-| `hugo -e production` | 以 production 环境构建，一般部署时用。 |
-| `hugo -D` | 构建时**包含 draft** 文章。 |
-| `hugo --cleanDestinationDir` | 构建前先清空输出目录。 |
-| `hugo --minify` | 对 HTML/CSS/JS 做压缩，减小体积。 |
-| `hugo -d ./dist` | 指定输出目录（此处为 `./dist`）。 |
-
-**部署前常用**：
+如需检查 production 环境配置：
 
 ```bash
-hugo -e production --cleanDestinationDir --minify
+hugo server --environment production
 ```
 
----
+## 构建
 
-### 内容与站点管理
+```bash
+hugo --environment production --minify
+```
 
-| 指令 | 说明 |
-|------|------|
-| `hugo new posts/文章名.md` | 在 `content/posts/` 下用 **archetype** 新建一篇文章。 |
-| `hugo new about.md` | 在 `content/` 根下新建 `about.md`（无子目录时）。 |
-| `hugo list drafts` | 列出所有 **draft** 文章。 |
-| `hugo list future` | 列出 **publishDate** 在未来的文章。 |
-| `hugo list expired` | 列出已 **expiryDate** 过期的文章。 |
-| `hugo list all` | 列出所有页面（含 draft、未来、过期），可配合 `-D` 等理解渲染范围。 |
+默认生成到 `public/`。构建会写入该输出目录；检查并保留其中需要的内容。Hugo 的 `--cleanDestinationDir` 会清理目标目录中不再由站点生成的文件，只有确认这些文件可以清理时才使用。
 
----
+## 新建文章
 
-### 环境与配置
+```bash
+hugo new posts/00_Inbox/文章名.md
+```
 
-| 指令 | 说明 |
-|------|------|
-| `hugo config` | 输出最终合并后的配置（含环境变量、多环境等）。 |
-| `hugo version` | 输出 Hugo 版本。 |
+命令会使用 `archetypes/default.md` 生成文章骨架。新文章默认是草稿；补齐标题、摘要、标签等元数据后再决定是否发布。个人知识库收件箱位于 `content/posts/00_Inbox/`。
 
----
+## 仓库目录
 
-### 多语言站点（本项目为 zh-cn 等）
+- `config/_default/`：Hugo 默认配置及中英文站点配置。
+- `content/`：站点页面和文章。
+- `archetypes/`：新内容模板。
+- `assets/`、`static/`：参与处理的资源和直接复制到站点的静态文件。
+- `themes/DoIt/`：DoIt 主题（由 Git 子模块提供）。
+- `.github/workflows/hugo.yml`：站点构建与 GitHub Pages 部署工作流。
 
-| 指令 | 说明 |
-|------|------|
-| `hugo serve --bind 0.0.0.0` | 监听所有网卡，局域网内其他设备可访问。 |
-| `hugo --gc` | 构建后执行 **garbage collect**，删除未使用的缓存文件。 |
+## 发布
+
+当前工作流会在推送到 `master` 分支时构建并部署，也支持在 GitHub Actions 中手动触发。只有在明确准备发布时才触发该流程；本地预览和构建不会发布网站。

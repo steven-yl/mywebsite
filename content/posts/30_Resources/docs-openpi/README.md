@@ -43,14 +43,15 @@ featuredImagePreview: ""
 | — | [`gemma_pytorch_detailed.md`](gemma_pytorch_detailed.md) | PaliGemmaWithExpert 逐层 PyTorch 实现详解（09 章补充） | PyTorch 用户 |
 | 11 | [`11-references-and-resources.md`](11-references-and-resources.md) | 论文、博客、开源项目与数学符号参考 | 延伸阅读 |
 | 12 | [`12-examples-and-scripts.md`](12-examples-and-scripts.md) | examples/、scripts/ 入口与扩展新平台指南 | 工程落地 |
+| — | [`π₀.₅ 是 π₀ 的升级.md`](<π₀.₅ 是 π₀ 的升级.md>) | π₀ → π₀.₅：状态输入、时间条件注入、知识隔离训练与泛化提升 | 模型/算法 |
 
 ### 配套用户文档（docs/ 根目录）
 
 | 文件 | 主题 |
 | --- | --- |
-| [`../remote_inference.md`](../remote_inference.md) | WebSocket 远程推理快速上手 |
-| [`../norm_stats.md`](../norm_stats.md) | 归一化统计计算与重载 |
-| [`../docker.md`](../docker.md) | Docker 安装与部署 |
+| [07-inference-policy-serving.md](07-inference-policy-serving.md) | WebSocket 远程推理快速上手 |
+| [05-data-pipeline.md](05-data-pipeline.md) | 归一化统计计算与重载 |
+| [07-inference-policy-serving.md](07-inference-policy-serving.md) | Docker 安装与部署 |
 
 ---
 
@@ -133,3 +134,27 @@ scripts/
 ├── serve_policy.py         # 策略服务入口
 └── compute_norm_stats.py   # 计算归一化统计
 ```
+
+
+---
+
+## Obsidian 双链索引
+
+> 供 Obsidian 图谱与反向链接；上方 Markdown 相对链保留（Hugo/GitHub 可读）。
+
+| 笔记 |
+|------|
+| [[01-architecture-overview]] |
+| [[02-models-flow-matching]] |
+| [[03-models-pi0-fast]] |
+| [[04-backbone-tokenizers]] |
+| [[05-data-pipeline]] |
+| [[06-training-system]] |
+| [[07-inference-policy-serving]] |
+| [[08-client-runtime]] |
+| [[09-pytorch-implementation]] |
+| [[10-network-architecture-diagrams]] |
+| [[11-references-and-resources]] |
+| [[12-examples-and-scripts]] |
+| [[gemma_pytorch_detailed]] |
+| [[π₀.₅ 是 π₀ 的升级]] |

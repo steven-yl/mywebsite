@@ -1,6 +1,25 @@
+---
+title: "图像、文本与 Notebook 示例工程"
+subtitle: ""
+date: 2026-09-16T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "docs-flow_matching 图像、文本与 Notebook 示例工程。"
+summary: "docs-flow_matching 图像、文本与 Notebook 示例工程。"
+tags: [flow matching, tutorial]
+categories: [docs flow_matching]
+series: [flow-matching-docs]
+weight: 4
+series_weight: 4
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 图像、文本与 Notebook 示例工程
 
-> [返回文档索引](../TECHNICAL_INDEX.md)
+> [返回文档索引](README.md)
 
 ## 本章索引
 

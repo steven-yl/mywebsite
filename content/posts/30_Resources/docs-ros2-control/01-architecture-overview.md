@@ -1,3 +1,22 @@
+---
+title: "1. ros2_control 架构总览"
+subtitle: ""
+date: 2026-12-08T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "ros2_control 架构总览。"
+summary: "ros2_control 架构总览。"
+tags: [ros2-control, robots]
+categories: [docs ros2-control]
+series: [ros2-control-docs]
+weight: 1
+series_weight: 1
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 1. ros2_control 架构总览
 
 ## 1.1 要解决什么问题

@@ -1,3 +1,22 @@
+---
+title: "3. 网络、更新与工程优化"
+subtitle: ""
+date: 2026-09-16T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "FlashSAC 网络、更新与工程优化。"
+summary: "FlashSAC 网络、更新与工程优化。"
+tags: [FlashSAC, RL, robots]
+categories: [docs FlashSAC]
+series: [flashsac-docs]
+weight: 3
+series_weight: 3
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 3. 网络、更新与工程优化
 
 [上一章：算法](02-algorithm.md) · [返回索引](README.md) · [下一章：训练与数据](04-training-and-data.md)

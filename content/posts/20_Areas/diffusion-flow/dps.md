@@ -49,10 +49,10 @@ flowchart TD
 
 | 模块 | 功能 | 与 DPS 的关系 |
 |------|------|--------------|
-| 扩散模型（无条件） | 提供先验分布 \(p(x)\) | DPS 直接调用预训练好的无条件扩散模型作为先验 |
-| 前向测量算子 \(A\) | 定义退化过程 \(y = A(x) + n\) | 用户根据实际问题提供，DPS 在运行时调用 |
-| Tweedie 公式 | 从 \(x_t\) 估计 \(x_0\) | DPS 的核心估计器，连接扩散模型与测量约束 |
-| 似然近似 | 近似计算 \(\nabla_{x_t} \log p(y\|x_t)\) | DPS 的创新贡献，解决扩散模型中似然的 intractability |
+| 扩散模型（无条件） | 提供先验分布 $p(x)$ | DPS 直接调用预训练好的无条件扩散模型作为先验 |
+| 前向测量算子 $A$ | 定义退化过程 $y = A(x) + n$ | 用户根据实际问题提供，DPS 在运行时调用 |
+| Tweedie 公式 | 从 $x_t$ 估计 $x_0$ | DPS 的核心估计器，连接扩散模型与测量约束 |
+| 似然近似 | 近似计算 $\nabla_{x_t} \log p(y\|x_t)$ | DPS 的创新贡献，解决扩散模型中似然的 intractability |
 | 后验采样迭代 | 执行带引导的反向扩散步 | DPS 的整体采样框架 |
 
 ### 四、优缺点与适用场景对比
@@ -76,13 +76,13 @@ flowchart TD
 
 #### 1.1.1 问题形式化
 
-逆问题的目标是从观测测量 \(y\) 中恢复原始信号 \(x\)，观测过程由前向测量算子 \(\mathcal{A}\) 和探测器噪声 \(n\) 共同决定：
+逆问题的目标是从观测测量 $y$ 中恢复原始信号 $x$，观测过程由前向测量算子 $\mathcal{A}$ 和探测器噪声 $n$ 共同决定：
 
-\[
+$$
 y = \mathcal{A}(x) + n, \quad n \sim \mathcal{N}(0, \sigma_y^2 I)
-\]
+$$
 
-其中 \(\mathcal{A}(\cdot): \mathbb{R}^n \to \mathbb{R}^m\)。由于逆问题通常是病态的（ill-posed），仅凭观测 \(y\) 不足以唯一确定 \(x\)，必须引入关于 \(x\) 的先验知识 \(p(x)\)。从后验分布 \(p(x|y) \propto p(y|x) \cdot p(x)\) 进行采样是理论上最合理的求解方式。
+其中 $\mathcal{A}(\cdot): \mathbb{R}^n \to \mathbb{R}^m$。由于逆问题通常是病态的（ill-posed），仅凭观测 $y$ 不足以唯一确定 $x$，必须引入关于 $x$ 的先验知识 $p(x)$。从后验分布 $p(x|y) \propto p(y|x) \cdot p(x)$ 进行采样是理论上最合理的求解方式。
 
 #### 1.1.2 现有方法的局限
 
@@ -98,45 +98,45 @@ DPS 的核心动机正是在于设计一种**无需 SVD、无需严格投影、�
 
 #### 1.2.1 前向扩散过程
 
-扩散模型定义了一个逐步向数据添加噪声的过程。给定数据分布 \(p(x_0)\)，扩散前向过程可表示为：
+扩散模型定义了一个逐步向数据添加噪声的过程。给定数据分布 $p(x_0)$，扩散前向过程可表示为：
 
-\[
+$$
 x_t = \alpha_t x_0 + \sigma_t \epsilon, \quad \epsilon \sim \mathcal{N}(0, I)
-\]
+$$
 
-其中 \(\alpha_t\) 和 \(\sigma_t\) 是预先定义的信噪比参数，满足 \(x_t\) 的边缘分布：\(p(x_t|x_0) = \mathcal{N}(\alpha_t x_0, \sigma_t^2 I)\)。
+其中 $\alpha_t$ 和 $\sigma_t$ 是预先定义的信噪比参数，满足 $x_t$ 的边缘分布：$p(x_t|x_0) = \mathcal{N}(\alpha_t x_0, \sigma_t^2 I)$。
 
-在实际实现中，常用的是方差保持（VP）型扩散模型，其中 \(\alpha_t\) 随 t 增大而减小，\(\sigma_t\) 随之增大。
+在实际实现中，常用的是方差保持（VP）型扩散模型，其中 $\alpha_t$ 随 t 增大而减小，$\sigma_t$ 随之增大。
 
 #### 1.2.2 反向扩散与分数匹配
 
-反向过程的目的是从噪声 \(x_T \sim \mathcal{N}(0, \sigma_T^2 I)\) 逐步去噪生成 \(x_0\)，这依赖于对数密度函数的梯度 \(\nabla_{x_t} \log p_t(x_t)\)，称为 **Stein 分数**（score）。
+反向过程的目的是从噪声 $x_T \sim \mathcal{N}(0, \sigma_T^2 I)$ 逐步去噪生成 $x_0$，这依赖于对数密度函数的梯度 $\nabla_{x_t} \log p_t(x_t)$，称为 **Stein 分数**（score）。
 
-扩散模型的训练目标正是使用分数匹配（score matching）技术，训练一个神经网络 \(s_\theta(x, t)\) 来近似真实的分数函数 \(\nabla_{x_t} \log p_t(x_t)\)。
+扩散模型的训练目标正是使用分数匹配（score matching）技术，训练一个神经网络 $s_\theta(x, t)$ 来近似真实的分数函数 $\nabla_{x_t} \log p_t(x_t)$。
 
 #### 1.2.3 条件扩散与后验采样
 
-若要从后验分布 \(p(x|y)\) 中采样，需要获取条件分数 \(\nabla_{x_t} \log p(x_t|y)\)。根据贝叶斯公式：
+若要从后验分布 $p(x|y)$ 中采样，需要获取条件分数 $\nabla_{x_t} \log p(x_t|y)$。根据贝叶斯公式：
 
-\[
+$$
 \nabla_{x_t} \log p(x_t|y) = \nabla_{x_t} \log p(x_t) + \nabla_{x_t} \log p(y|x_t)
-\]
+$$
 
-第一项由预训练的无条件扩散模型 \(s_\theta(x_t, t)\) 提供。第二项似然梯度的计算却异常困难，因为 \(p(y|x_t)\) 涉及对所有可能 \(x_0\) 的积分：
+第一项由预训练的无条件扩散模型 $s_\theta(x_t, t)$ 提供。第二项似然梯度的计算却异常困难，因为 $p(y|x_t)$ 涉及对所有可能 $x_0$ 的积分：
 
-\[
+$$
 p(y|x_t) = \int p(y|x_0) p(x_0|x_t) dx_0
-\]
+$$
 
 这正是扩散模型求解逆问题的核心障碍，也是 DPS 所要解决的关键问题。
 
 ### 1.3 DPS 的核心思想与创新
 
-DPS 的关键洞察在于：通过 **Tweedie 公式**从 \(x_t\) 估计出 \(x_0\) 的条件期望 \(\hat{x}_0 = \mathbb{E}[x_0|x_t]\)，然后用该估计来近似似然梯度：
+DPS 的关键洞察在于：通过 **Tweedie 公式**从 $x_t$ 估计出 $x_0$ 的条件期望 $\hat{x}_0 = \mathbb{E}[x_0|x_t]$，然后用该估计来近似似然梯度：
 
-\[
+$$
 \nabla_{x_t} \log p(y|x_t) \approx -\nabla_{x_t} \|\mathcal{A}(\hat{x}_0) - y\|^2
-\]
+$$
 
 这一近似使得 DPS 能够：处理**任意**前向模型（包括非线性和带噪声的）、无需对前向模型进行 SVD 分解、在反向扩散过程中**自然集成**测量约束。
 
@@ -146,59 +146,59 @@ DPS 的关键洞察在于：通过 **Tweedie 公式**从 \(x_t\) 估计出 \(x_0
 
 #### 2.1.1 Tweedie 公式的数学形式
 
-Tweedie 公式是 DPS 算法的理论基础。对于高斯扩散过程，给定噪声观测 \(x_t\)，原始数据 \(x_0\) 的条件期望可表示为：
+Tweedie 公式是 DPS 算法的理论基础。对于高斯扩散过程，给定噪声观测 $x_t$，原始数据 $x_0$ 的条件期望可表示为：
 
-\[
+$$
 \mathbb{E}[x_0|x_t] = \frac{x_t + \sigma_t^2 \nabla_{x_t} \log p_t(x_t)}{\alpha_t}
-\]
+$$
 
-此公式建立了**分数函数**与**去噪估计**之间的直接关联：分数指向高密度区域的方向，\(\sigma_t^2\) 对修正幅度进行缩放（噪声越大，越依赖先验；噪声越小，越依赖观测）。
+此公式建立了**分数函数**与**去噪估计**之间的直接关联：分数指向高密度区域的方向，$\sigma_t^2$ 对修正幅度进行缩放（噪声越大，越依赖先验；噪声越小，越依赖观测）。
 
-#### 2.1.2 \(\hat{x}_0\) 的估计
+#### 2.1.2 $\hat{x}_0$ 的估计
 
-在 DPS 中，我们使用预训练的分数网络 \(s_\theta(x_t, t)\) 来近似 \(\nabla_{x_t} \log p_t(x_t)\)，从而得到：
+在 DPS 中，我们使用预训练的分数网络 $s_\theta(x_t, t)$ 来近似 $\nabla_{x_t} \log p_t(x_t)$，从而得到：
 
-\[
+$$
 \hat{x}_0 := \mathbb{E}[x_0|x_t] = \frac{x_t + \sigma_t^2 s_\theta(x_t, t)}{\alpha_t}
-\]
+$$
 
-**直观理解**：在当前反向扩散步的 \(x_t\) 处，Tweedie 公式给出了一步“跳跃”到干净图像的预测。这个预测越准确，后续的测量约束计算就越可靠。
+**直观理解**：在当前反向扩散步的 $x_t$ 处，Tweedie 公式给出了一步“跳跃”到干净图像的预测。这个预测越准确，后续的测量约束计算就越可靠。
 
 ### 2.2 似然梯度近似
 
 #### 2.2.1 线性测量情形
 
-对于线性前向模型 \(A\)，若测量噪声为高斯分布，后验分布可解析求解：
+对于线性前向模型 $A$，若测量噪声为高斯分布，后验分布可解析求解：
 
-\[
+$$
 p(y|x_t) = \mathcal{N}(y; \bar{\mu}_t, \bar{\Sigma}_t)
-\]
-\[
+$$
+$$
 \bar{\mu}_t = \frac{A x_t}{\alpha_t}, \quad \bar{\Sigma}_t = \frac{\sigma_t^2}{\alpha_t^2} A A^\top + \sigma_y^2 I
-\]
-\[
+$$
+$$
 \nabla_{x_t} \log p(y|x_t) = \frac{1}{\alpha_t} A^\top \bar{\Sigma}_t^{-1} (y - \bar{\mu}_t)
-\]
+$$
 
 但精确求解涉及矩阵求逆，计算开销极大。DPS 采用更高效的近似：
 
-\[
+$$
 \nabla_{x_t} \log p(y|x_t) \approx -\frac{1}{\sigma_y^2} \cdot \nabla_{x_t} \|A\hat{x}_0 - y\|^2
-\]
+$$
 
 #### 2.2.2 通用情形的近似推导
 
-对于任意（可能非线性）的前向模型 \(\mathcal{A}\)，DPS 做出以下简化假设：
+对于任意（可能非线性）的前向模型 $\mathcal{A}$，DPS 做出以下简化假设：
 
-1. 使用 Tweedie 估计 \(\hat{x}_0\) 代替真实的 \(x_0\) 来“冻结”似然条件；
-2. 近似 \(p(y|x_t) \approx p(y|\hat{x}_0)\)，其中 \(\hat{x}_0\) 是 \(x_t\) 的函数；
-3. 假设似然函数为高斯形式 \(p(y|x) \propto \exp\left(-\frac{1}{2\sigma_y^2}\|\mathcal{A}(x) - y\|^2\right)\)。
+1. 使用 Tweedie 估计 $\hat{x}_0$ 代替真实的 $x_0$ 来“冻结”似然条件；
+2. 近似 $p(y|x_t) \approx p(y|\hat{x}_0)$，其中 $\hat{x}_0$ 是 $x_t$ 的函数；
+3. 假设似然函数为高斯形式 $p(y|x) \propto \exp\left(-\frac{1}{2\sigma_y^2}\|\mathcal{A}(x) - y\|^2\right)$。
 
 由此得到近似：
 
-\[
+$$
 \nabla_{x_t} \log p(y|x_t) \approx -\frac{1}{\sigma_y^2} \nabla_{x_t} \|\mathcal{A}(\hat{x}_0) - y\|^2
-\]
+$$
 
 值得强调的是，这一近似对 DPS 的成功至关重要，也是 DPS 能够通用性地处理各种逆问题的关键。后续的 DPS-CM 等方法正是发现早期阶段直接使用上述近似可能引入高频误差，从而提出了改进方案。
 
@@ -206,10 +206,10 @@ p(y|x_t) = \mathcal{N}(y; \bar{\mu}_t, \bar{\Sigma}_t)
 
 在代码层面，上述近似通过**自动微分**实现。具体流程为：
 
-- **前向**: \(\hat{x}_0 \leftarrow (x_t + \sigma_t^2 s_\theta(x_t, t)) / \alpha_t\)
-- **前向**: \(pred \leftarrow \mathcal{A}(\hat{x}_0)\)
-- **损失**: \(loss \leftarrow \|pred - y\|^2\)（可选加权或归一化）
-- **反向**: \(\nabla_{x_t} loss \leftarrow \text{grad}(loss, x_t)\)
+- **前向**: $\hat{x}_0 \leftarrow (x_t + \sigma_t^2 s_\theta(x_t, t)) / \alpha_t$
+- **前向**: $pred \leftarrow \mathcal{A}(\hat{x}_0)$
+- **损失**: $loss \leftarrow \|pred - y\|^2$（可选加权或归一化）
+- **反向**: $\nabla_{x_t} loss \leftarrow \text{grad}(loss, x_t)$
 
 ### 2.3 后验采样更新方程
 
@@ -217,23 +217,23 @@ p(y|x_t) = \mathcal{N}(y; \bar{\mu}_t, \bar{\Sigma}_t)
 
 在 DDPM 采样框架下，不含条件引导的反向扩散更新为：
 
-\[
+$$
 x_{t-1} = \mu_t(x_t) + g_t \epsilon, \quad \epsilon \sim \mathcal{N}(0, I)
-\]
+$$
 
-其中 \(\mu_t(x_t)\) 是给定 \(x_t\) 时对 \(x_{t-1}\) 的条件期望，\(g_t\) 是预设的噪声尺度。
+其中 $\mu_t(x_t)$ 是给定 $x_t$ 时对 $x_{t-1}$ 的条件期望，$g_t$ 是预设的噪声尺度。
 
 #### 2.3.2 DPS 的条件采样更新
 
 DPS 将似然梯度以一定强度注入反向扩散步骤：
 
-\[
+$$
 x_{t-1} = \mu_t(x_t) + \underbrace{\lambda_t \nabla_{x_t} \log p(y|x_t)}_{\text{测量引导项}} + g_t \epsilon
-\]
+$$
 
-其中 \(\lambda_t\) 是控制测量引导强度的步长参数。
+其中 $\lambda_t$ 是控制测量引导强度的步长参数。
 
-**步长设计**：\(\lambda_t\) 的选择对 DPS 的性能有显著影响。论文中的典型设置是固定值 \(\lambda \in [0.1, 1.0]\)，或按时间步衰减。需要注意的是，\(\lambda\) 太大可能导致样本偏离数据流形，太小则测量约束不足。
+**步长设计**：$\lambda_t$ 的选择对 DPS 的性能有显著影响。论文中的典型设置是固定值 $\lambda \in [0.1, 1.0]$，或按时间步衰减。需要注意的是，$\lambda$ 太大可能导致样本偏离数据流形，太小则测量约束不足。
 
 #### 2.3.3 完整 DPS 算法
 
@@ -438,14 +438,14 @@ def update_step(self, x_t, t, grad_ll):
 
 | 类型 | 前向算子 | 描述 |
 |------|----------|------|
-| 超分辨率 | \(A(x) = (x \downarrow k) + noise\) | 下采样加噪声 |
-| 去模糊 | \(A(x) = k * x + noise\) | 卷积模糊核加噪声 |
-| 图像修复 | \(A(x) = M \odot x + noise\) | 二进制掩码加噪声 |
-| 压缩感知 | \(A(x) = \Phi x + noise\) | 随机测量矩阵 |
-| 相位恢复 | \(A(x) = \|\mathcal{F}(x)\|^2\) | 傅里叶幅度测量（非线性） |
-| 非均匀去模糊 | \(A(x) = K(x) + noise\) | 空间变化模糊核 |
+| 超分辨率 | $A(x) = (x \downarrow k) + noise$ | 下采样加噪声 |
+| 去模糊 | $A(x) = k * x + noise$ | 卷积模糊核加噪声 |
+| 图像修复 | $A(x) = M \odot x + noise$ | 二进制掩码加噪声 |
+| 压缩感知 | $A(x) = \Phi x + noise$ | 随机测量矩阵 |
+| 相位恢复 | $A(x) = \|\mathcal{F}(x)\|^2$ | 傅里叶幅度测量（非线性） |
+| 非均匀去模糊 | $A(x) = K(x) + noise$ | 空间变化模糊核 |
 
-非线性前向算子的核心用例是**傅里叶相位恢复**：输入图像仅保留傅里叶变换的幅度信息，丢失相位。DPS 可以借助 \(\hat{x}_0\) 在每一步计算幅度损失，引导扩散过程恢复到正确的相位。
+非线性前向算子的核心用例是**傅里叶相位恢复**：输入图像仅保留傅里叶变换的幅度信息，丢失相位。DPS 可以借助 $\hat{x}_0$ 在每一步计算幅度损失，引导扩散过程恢复到正确的相位。
 
 ### 3.4 完整可运行示例
 
@@ -498,7 +498,7 @@ print(f"PSNR: {psnr:.2f} dB, SSIM: {ssim:.4f}")
 
 **提出时间与出处**：2024-2025 年，Shijie Zhou 等人
 
-**核心创新**：DPS-CM 发现，DPS 在早期阶段直接使用噪声测量 \(y\) 来形成后验估计，可能在早期引入高频信息，导致累积误差。为解决这一问题，DPS-CM 引入了一个**经过反去噪过程构建的测量**（crafted measurement），而非使用扩散前向过程构建的测量来形成后验估计。
+**核心创新**：DPS-CM 发现，DPS 在早期阶段直接使用噪声测量 $y$ 来形成后验估计，可能在早期引入高频信息，导致累积误差。为解决这一问题，DPS-CM 引入了一个**经过反去噪过程构建的测量**（crafted measurement），而非使用扩散前向过程构建的测量来形成后验估计。
 
 **关键改进**：
 
@@ -524,7 +524,7 @@ print(f"PSNR: {psnr:.2f} dB, SSIM: {ssim:.4f}")
 
 **核心创新**：C-DPS 将数据空间和测量空间耦合在一起扩展扩散模型，无需约束调整或似然近似。通过在联合空间中进行扩散采样，自然地将测量信息融入生成过程。
 
-**优势**：消除了 DPS 中关键的超参数 \(\lambda_t\) 调整需求，提供了更稳定、更自动化的条件采样框架。
+**优势**：消除了 DPS 中关键的超参数 $\lambda_t$ 调整需求，提供了更稳定、更自动化的条件采样框架。
 
 ### 4.4 MAP-DPS（Maximizing a Posterior DPS）
 
@@ -548,7 +548,7 @@ print(f"PSNR: {psnr:.2f} dB, SSIM: {ssim:.4f}")
 
 ### 4.5 CL-DPS（Contrastive Learning DPS）
 
-**核心创新**：CL-DPS 解决的是**盲逆问题**（测量算子未知）场景。通过对比学习训练一个辅助的深度神经网络作为似然估计器，无需事先知道测量算子即可估计 \(p(y|x)\)。
+**核心创新**：CL-DPS 解决的是**盲逆问题**（测量算子未知）场景。通过对比学习训练一个辅助的深度神经网络作为似然估计器，无需事先知道测量算子即可估计 $p(y|x)$。
 
 **关键技术**：
 
@@ -559,7 +559,7 @@ print(f"PSNR: {psnr:.2f} dB, SSIM: {ssim:.4f}")
 
 ### 4.6 DiffStateGrad（Diffusion State-Guided Projected Gradient）
 
-**核心创新**：DiffStateGrad 将测量梯度投影到扩散状态空间，不同于以往投影到数据流形 \(\mathcal{M}_0\) 的做法，而是投影到噪声流形 \(\mathcal{M}_t\) 上。这样做的好处是保持采样状态在正确的噪声水平流形上，避免了状态偏离期望分布的问题。
+**核心创新**：DiffStateGrad 将测量梯度投影到扩散状态空间，不同于以往投影到数据流形 $\mathcal{M}_0$ 的做法，而是投影到噪声流形 $\mathcal{M}_t$ 上。这样做的好处是保持采样状态在正确的噪声水平流形上，避免了状态偏离期望分布的问题。
 
 ### 4.7 FlowDPS
 
@@ -595,7 +595,7 @@ DPS 及其变体通常在以下数据集上评估：
 | **LPIPS** | Learned Perceptual Image Patch Similarity | 基于深度特征的感知相似度 | 越低越好 |
 | **FID** | Fréchet Inception Distance | 生成质量多样性评估 | 越低越好 |
 
-为综合评估采样质量，部分工作采用组合评分：\(\text{PSNR}/40 + \text{SSIM}\)。
+为综合评估采样质量，部分工作采用组合评分：$\text{PSNR}/40 + \text{SSIM}$。
 
 ### 5.3 主要方法性能对比
 
@@ -618,7 +618,7 @@ DPS 及其变体通常在以下数据集上评估：
 DPS 最显著的局限性在于计算开销。每个反向扩散步都需要：
 
 1. 通过扩散模型的前向传播来获取分数
-2. 通过 Tweedie 公式计算 \(\hat{x}_0\)
+2. 通过 Tweedie 公式计算 $\hat{x}_0$
 3. 通过测量算子的前向传播
 4. 损失计算后通过自动微分获取梯度
 
@@ -626,9 +626,9 @@ DPS 最显著的局限性在于计算开销。每个反向扩散步都需要：
 
 ### 6.2 理论近似误差
 
-DPS 的核心近似 \(\nabla_{x_t} \log p(y|x_t) \approx -\nabla_{x_t} \|A(\hat{x}_0) - y\|^2\) 在理论上存在以下问题：
+DPS 的核心近似 $\nabla_{x_t} \log p(y|x_t) \approx -\nabla_{x_t} \|A(\hat{x}_0) - y\|^2$ 在理论上存在以下问题：
 
-- **期望估计的偏差**：使用 \(\hat{x}_0 = \mathbb{E}[x_0|x_t]\) 代替真实的 \(x_0\)，对于多峰分布而言，期望可能位于密度较低的区域，导致严重偏差
+- **期望估计的偏差**：使用 $\hat{x}_0 = \mathbb{E}[x_0|x_t]$ 代替真实的 $x_0$，对于多峰分布而言，期望可能位于密度较低的区域，导致严重偏差
 - **模态遗漏**：当后验分布存在多个模态时，期望估计可能落在模态之间，无法代表任何真实样本
 - **MAP 性质**：MAP-DPS 的研究表明，DPS 实际上可能更接近于 MAP 估计而非真正的后验采样，这意味着采样结果的多样性可能被显著低估
 
@@ -643,11 +643,11 @@ DPS 的核心近似 \(\nabla_{x_t} \log p(y|x_t) \approx -\nabla_{x_t} \|A(\hat{
 | 术语 | 英文 | 释义 |
 |------|------|------|
 | **扩散模型** | Diffusion Model | 通过逐步添加噪声并学习逆向去噪过程来生成数据的生成模型 |
-| **Stein 分数** | Stein Score | 概率密度对数的梯度 \(\nabla_x \log p(x)\) |
+| **Stein 分数** | Stein Score | 概率密度对数的梯度 $\nabla_x \log p(x)$ |
 | **分数匹配** | Score Matching | 训练模型近似真实分数的技术 |
 | **Tweedie 公式** | Tweedie‘s Formula | 通过噪声观测估计原始数据条件期望的统计公式 |
 | **逆问题** | Inverse Problem | 从观测数据中反推原始信号的病态问题 |
-| **前向模型** | Forward Model | 定义测量过程的算子 \(\mathcal{A}\) |
+| **前向模型** | Forward Model | 定义测量过程的算子 $\mathcal{A}$ |
 | **病态问题** | Ill-posed Problem | 解不唯一或不稳定的数学问题 |
 | **非线性逆问题** | Nonlinear Inverse Problem | 前向模型为非线性的逆问题 |
 | **盲逆问题** | Blind Inverse Problem | 测量算子未知的逆问题 |
@@ -656,14 +656,14 @@ DPS 的核心近似 \(\nabla_{x_t} \log p(y|x_t) \approx -\nabla_{x_t} \|A(\hat{
 
 | 公式 | 含义 |
 |------|------|
-| \(y = \mathcal{A}(x) + n\) | 逆问题的观测模型 |
-| \(p(x|y) \propto p(y|x) \cdot p(x)\) | 贝叶斯公式 |
-| \(x_t = \alpha_t x_0 + \sigma_t \epsilon\) | 扩散前向过程 |
-| \(\mathbb{E}[x_0|x_t] = (x_t + \sigma_t^2 \nabla_{x_t} \log p(x_t)) / \alpha_t\) | Tweedie 公式 |
-| \(\nabla_{x_t} \log p(x_t|y) = \nabla_{x_t} \log p(x_t) + \nabla_{x_t} \log p(y|x_t)\) | 条件分数分解 |
-| \(\hat{x}_0 = (x_t + \sigma_t^2 s_\theta(x_t, t)) / \alpha_t\) | DPS 中的干净图像估计 |
-| \(\nabla_{x_t} \log p(y|x_t) \approx -\nabla_{x_t} \|A(\hat{x}_0) - y\|^2\) | DPS 似然梯度近似 |
-| \(x_{t-1} = \mu_t(x_t) + \lambda \nabla_{x_t} \log p(y|x_t) + g_t \epsilon\) | DPS 采样更新 |
+| $y = \mathcal{A}(x) + n$ | 逆问题的观测模型 |
+| $p(x\vert y) \propto p(y\vert x) \cdot p(x)$ | 贝叶斯公式 |
+| $x_t = \alpha_t x_0 + \sigma_t \epsilon$ | 扩散前向过程 |
+| $\mathbb{E}[x_0\vert x_t] = (x_t + \sigma_t^2 \nabla_{x_t} \log p(x_t)) / \alpha_t$ | Tweedie 公式 |
+| $\nabla_{x_t} \log p(x_t\vert y) = \nabla_{x_t} \log p(x_t) + \nabla_{x_t} \log p(y\vert x_t)$ | 条件分数分解 |
+| $\hat{x}_0 = (x_t + \sigma_t^2 s_\theta(x_t, t)) / \alpha_t$ | DPS 中的干净图像估计 |
+| $\nabla_{x_t} \log p(y\vert x_t) \approx -\nabla_{x_t} \|A(\hat{x}_0) - y\|^2$ | DPS 似然梯度近似 |
+| $x_{t-1} = \mu_t(x_t) + \lambda \nabla_{x_t} \log p(y\vert x_t) + g_t \epsilon$ | DPS 采样更新 |
 
 ### C. 资源参考
 

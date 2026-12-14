@@ -1,3 +1,22 @@
+---
+title: "3. Model / Data / Chain 与公开 API"
+subtitle: ""
+date: 2026-09-16T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "bard 的 Model / Data / Chain 与公开 API。"
+summary: "bard 的 Model / Data / Chain 与公开 API。"
+tags: [bard, PyTorch, robots]
+categories: [docs bard]
+series: [bard-docs]
+weight: 3
+series_weight: 3
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 3. Model / Data / Chain 与公开 API
 
 bard v0.3 起采用 **不可变 Model + 可变 Data**，所有计算经模块级自由函数完成。
@@ -62,7 +81,7 @@ Chain(root_frame, floating_base=False, base_name="base", dtype=…, device=…)
 
 ### 2.3 空间惯量预计算 `_precompute_all_spatial_inertias`
 
-对每个有 inertial 的连杆：COM 位姿 \((R,c)\)、质量 \(m\)、\(I_{\mathrm{rot}}=R I R^\top\)，组装 [02](02_spatial_algebra.md) 中的 \(I\)。无惯量 → 零矩阵。**在 float64 中计算再转到 `dtype`**。
+对每个有 inertial 的连杆：COM 位姿 $(R,c)$、质量 $m$、$I_{\mathrm{rot}}=R I R^\top$，组装 [02](02_spatial_algebra.md) 中的 $I$。无惯量 → 零矩阵。**在 float64 中计算再转到 `dtype`**。
 
 ### 2.4 其它方法（完整）
 
@@ -100,8 +119,8 @@ Chain(root_frame, floating_base=False, base_name="base", dtype=…, device=…)
 | 字段 | 含义 |
 |------|------|
 | `max_batch_size` | 缓冲容量上界 |
-| `batch_size` | 最近一次实际 \(B\) |
-| `has_velocity` | 是否已写入 \(v,vJ\) |
+| `batch_size` | 最近一次实际 $B$ |
+| `has_velocity` | 是否已写入 $v,vJ$ |
 | `_t_pc_valid` / `_xup_valid` / `_t_world_valid` | 三层惰性缓存有效位 |
 | `_q` | 供惰性 FK 使用的构型 |
 
@@ -110,22 +129,22 @@ Chain(root_frame, floating_base=False, base_name="base", dtype=…, device=…)
 | 字段 | Shape | 用途 |
 |------|-------|------|
 | `T_pc` | `(Bmax,N,4,4)` | 父→子齐次变换 |
-| `Xup` | `(Bmax,N,6,6)` | \(\mathrm{Ad}(T_{\mathrm{pc}}^{-1})\) |
-| `Xup_T` | `(Bmax,N,6,6)` | 连续存储的 \(X_{\mathrm{up}}^\top\) |
+| `Xup` | `(Bmax,N,6,6)` | $\mathrm{Ad}(T_{\mathrm{pc}}^{-1})$ |
+| `Xup_T` | `(Bmax,N,6,6)` | 连续存储的 $X_{\mathrm{up}}^\top$ |
 | `S` | `(Bmax,N,6,1)` | 关节运动子空间 |
 | `T_world` | `(Bmax,N,4,4)` | 世界位姿 |
-| `v` / `vJ` | `(Bmax,N,6,1)` | 空间速度 / \(S\dot q\) |
-| `a` / `f` | `(Bmax,N,6,1)` | 加速度 / 力（RNEA；ABA 中 `f` 复用为科氏 \(c\)） |
+| `v` / `vJ` | `(Bmax,N,6,1)` | 空间速度 / $S\dot q$ |
+| `a` / `f` | `(Bmax,N,6,1)` | 加速度 / 力（RNEA；ABA 中 `f` 复用为科氏 $c$） |
 | `I_composite` | `(Bmax,N,6,6)` | 复合惯量（CRBA） |
 | `M` | `(Bmax,nv,nv)` | 质量矩阵 |
 | `J_local` | `(Bmax,6,nv)` | 雅可比工作区 |
 | `IA` / `pA` | ABA 铰接惯量与偏置力 |
-| `U` / `d` / `u` | ABA 中间量 \(U=IAS\)，\(d=S^\top U\)，\(u=\tau-S^\top pA\) |
+| `U` / `d` / `u` | ABA 中间量 $U=IAS$，$d=S^\top U$，$u=\tau-S^\top pA$ |
 | `qdd_out` / `tau_out` | 输出暂存 |
 | `a_gravity_scratch` / `_cross_scratch` | 临时 |
 | `_R33_scratch` / `_T_scratch` / `_T_inv_scratch` / `_Ad_scratch` | 变换暂存 |
 
-算法始终切片 `[:batch_size]`。**\(B > max_batch_size\) 会在 API 层抛 `ValueError`**。
+算法始终切片 `[:batch_size]`。**$B > max_batch_size$ 会在 API 层抛 `ValueError`**。
 
 ---
 
@@ -143,8 +162,8 @@ Model(chain: Chain, compile_enabled: bool = False, compile_kwargs: Optional[Dict
 
 1. `axes_norm`、`I_spatial`、默认 `gravity=[0,0,-9.81]`
 2. `joint_offset_stack` / `link_offset_stack` → `T_static_pc = J_off @ L_off`
-3. **Rodrigues 常量** \(R^{(0)},A,B,t^{(0)},a,b\)（见 [04](04_kinematics.md)）
-4. `S_static`：局部扭转经 \(\mathrm{Ad}(T_{\mathrm{link}})\) 映到子连杆
+3. **Rodrigues 常量** $R^{(0)},A,B,t^{(0)},a,b$（见 [04](04_kinematics.md)）
+4. `S_static`：局部扭转经 $\mathrm{Ad}(T_{\mathrm{link}})$ 映到子连杆
 5. 雅可比用 `_jac_rotated_axis`、`_jac_p_offset`
 6. `_compute_tree_levels()`：同深度批处理分组
 7. `_build_fk_collapsed_paths()`：合并连续 fixed，供路径 FK/J
@@ -166,8 +185,8 @@ Model(chain: Chain, compile_enabled: bool = False, compile_kwargs: Optional[Dict
 
 | 方法 | 物化内容 |
 |------|----------|
-| `_ensure_t_pc(data)` | 全体节点 \(T_{\mathrm{pc}}\)（Rodrigues / 棱柱 / 静态） |
-| `_ensure_xup(data)` | \(X_{\mathrm{up}},X_{\mathrm{up}}^\top,S\)（依赖 T_pc） |
+| `_ensure_t_pc(data)` | 全体节点 $T_{\mathrm{pc}}$（Rodrigues / 棱柱 / 静态） |
+| `_ensure_xup(data)` | $X_{\mathrm{up}},X_{\mathrm{up}}^\top,S$（依赖 T_pc） |
 | `_ensure_t_world(data)` | 拓扑传播世界位姿 |
 | `_get_root_t_world(data)` | 仅根位姿（重力坐标系） |
 

@@ -194,7 +194,7 @@ $$
 | EDP | $\lambda \|v-\cdot\|^2 - Q(s, x_t+(1-t)v)$ |
 | FQL | BC_flow + α·\|π_1 - flow\|² - Q(s, π_1) |
 | QAM | BC + adjoint_match(Q) |
-| IQL | AWR: $-w \log π(a|s)$ |
+| IQL | AWR: $-w \log π(a\vert s)$ |
 
 ---
 

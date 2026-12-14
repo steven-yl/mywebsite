@@ -1,6 +1,25 @@
+---
+title: "数学基础、概率路径与损失"
+subtitle: ""
+date: 2026-09-16T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "docs-flow_matching 数学基础、概率路径与损失。"
+summary: "docs-flow_matching 数学基础、概率路径与损失。"
+tags: [flow matching, tutorial]
+categories: [docs flow_matching]
+series: [flow-matching-docs]
+weight: 2
+series_weight: 2
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 数学基础、概率路径与损失
 
-> [返回文档索引](../TECHNICAL_INDEX.md)
+> [返回文档索引](README.md)
 
 ## 本章索引
 

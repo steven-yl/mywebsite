@@ -15,7 +15,7 @@ seriesNavigation: false
 hiddenFromSearch: false
 ---
 
-> 本目录 (`content/posts/diffusion-flow-tutorial`) 下的笔记。Obsidian 中使用 `[[笔记名]]` 建立双链。
+> 本目录 (`30_Resources/diffusion-flow-tutorial`) 下的笔记。Obsidian 中使用 `「笔记名」` 建立双链。
 
 ## 全部笔记
 
@@ -29,9 +29,14 @@ hiddenFromSearch: false
 | [[Flow Matching Guide and Code：Discrete Flow Matching]]                            | —                                                                                |
 | [[The Principles of Diffusion Models]]                                             | 《The Principles of Diffusion Models》（arXiv:2510.21890）全文技术解读：从前向破坏过程与反向生成出发，系... |
 | [[An Introduction to Flow Matching and Diffusion Models]]                          | 《An Introduction to Flow Matching and Diffusion Models》全文技术解读：从生成即采样与 ODE/SDE... |
+| [[EDM算法原理和公式推导]] | EDM 扰动、去噪目标与采样公式推导 |
+| [[DDPM和EDM的原理公式对比]] | 七步对照 DDPM 与 EDM 的定义与公式 |
+| [[An Introduction to Flow Matching and Diffusion Models 公式汇总]] | 该文全书公式速查表 |
 
 ## 相关笔记
 
 - [[Flow Matching Guide and Code]]
 - [[Flow Matching Guide and Code 第5章解读：FlatTorus Riemannian Flow Matching 训练逻辑技术文档]]
 - [[Flow Matching Guide and Code 第5章解读：Non-Euclidean Flow Matching]]
+- [[EDM算法原理和公式推导]]
+- [[DDPM和EDM的原理公式对比]]

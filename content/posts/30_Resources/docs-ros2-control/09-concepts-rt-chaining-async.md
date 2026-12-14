@@ -1,3 +1,22 @@
+---
+title: "9. 核心概念深化：实时、链式、异步、时钟与自省"
+subtitle: ""
+date: 2026-12-08T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "ros2_control 核心概念深化：实时、链式、异步、时钟与自省。"
+summary: "ros2_control 核心概念深化：实时、链式、异步、时钟与自省。"
+tags: [ros2-control, robots]
+categories: [docs ros2-control]
+series: [ros2-control-docs]
+weight: 9
+series_weight: 9
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 9. 核心概念深化：实时、链式、异步、时钟与自省
 
 ## 9.1 章节关系

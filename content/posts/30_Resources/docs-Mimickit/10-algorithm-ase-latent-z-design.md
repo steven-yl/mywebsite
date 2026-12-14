@@ -12,6 +12,7 @@ hiddenFromHomePage: false
 hiddenFromSearch: false
 featuredImage: ""
 featuredImagePreview: ""
+description: ASE 算法潜变量 z 设计解析。
 ---
 
 # 第十章 ASE 潜变量 z 设计深度解析
@@ -384,7 +385,7 @@ $$
 | 项 | 含义 | 优化方向 |
 |----|------|---------|
 |$H(Z)$| z 的熵 | 最大化 → 均匀使用各种 z |
-|$H(Z|S')$| 给定 s' 后 z 的不确定性 | 最小化 → s' 能识别 z |
+|$H(Z\vert S')$| 给定 s' 后 z 的不确定性 | 最小化 → s' 能识别 z |
 
 ### 8.3 伪奖励（内在奖励）
 
@@ -404,7 +405,7 @@ $$
 
 | 机制 | 规范内容 |
 |------|---------|
-|$\log q_\phi(z|s')$高 | **可辨识性**：每个 z 产生独特 state 分布；同一 s' 不应对应多个 z |
+|$\log q_\phi(z\vert s')$高 | **可辨识性**：每个 z 产生独特 state 分布；同一 s' 不应对应多个 z |
 |$\log p(z)$| **覆盖性**：防止只用单一 z，鼓励探索整个 z 空间 |
 |$H(\pi)$| **技能内随机性**：固定 z 下仍需动作随机，避免 s' 分布退化 |
 
@@ -412,7 +413,7 @@ $$
 
 | | DIAYN | ASE (MimicKit) |
 |---|--------|----------------|
-| 识别网络 |$q_\phi(z|s')$|$g(\text{disc\_obs}) \to \hat{z}$|
+| 识别网络 |$q_\phi(z\vert s')$|$g(\text{disc\_obs}) \to \hat{z}$|
 | 训练信号 | 内在 reward 驱动 RL | enc reward + enc loss |
 | 多样性 | 互信息中隐含 | 显式 diversity loss |
 | 运动先验 | 无（纯仿真探索） | AMP 判别器 |

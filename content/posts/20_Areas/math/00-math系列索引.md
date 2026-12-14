@@ -15,7 +15,7 @@ seriesNavigation: false
 hiddenFromSearch: false
 ---
 
-> 本目录 (`content/posts/math`) 下的笔记。Obsidian 中使用 `[[笔记名]]` 建立双链。
+> 本目录 (`20_Areas/math`) 下的笔记。Obsidian 中使用 `「笔记名」` 建立双链。
 
 ## 全部笔记
 

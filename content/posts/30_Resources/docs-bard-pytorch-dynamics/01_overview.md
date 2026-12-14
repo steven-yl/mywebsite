@@ -1,3 +1,22 @@
+---
+title: "1. 总览：架构、知识结构与定位"
+subtitle: ""
+date: 2026-09-16T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "bard 总览：架构、知识结构与定位。"
+summary: "bard 总览：架构、知识结构与定位。"
+tags: [bard, PyTorch, robots]
+categories: [docs bard]
+series: [bard-docs]
+weight: 1
+series_weight: 1
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 1. 总览：架构、知识结构与定位
 
 ---
@@ -40,10 +59,10 @@
 
 | 技术 | 解决的问题 | 效果 |
 |------|------------|------|
-| **分层惰性缓存**（tiered lazy evaluation） | 不同算法需要不同运动学量 | 只算 RNEA 时不传播世界位姿；只算 FK 时不构造 \(X_{\mathrm{up}}\) |
-| **无 matmul 的 Rodrigues 关节变换** | 小 4×4 乘积的 GPU kernel 启动开销 | 运行时仅用 \(\sin q,\cos q\) 与预计算常量 |
-| **按树深度层级并行** | 树遍历天然串行 | 同深度节点一次批处理，串行长度 ≈ 树深 \(d\) |
-| **雅可比列直接构造** | 为单自由度关节构建完整 \(6\times6\) 伴随浪费 | 用叉积直接写出 \(J\) 的列 |
+| **分层惰性缓存**（tiered lazy evaluation） | 不同算法需要不同运动学量 | 只算 RNEA 时不传播世界位姿；只算 FK 时不构造 $X_{\mathrm{up}}$ |
+| **无 matmul 的 Rodrigues 关节变换** | 小 4×4 乘积的 GPU kernel 启动开销 | 运行时仅用 $\sin q,\cos q$ 与预计算常量 |
+| **按树深度层级并行** | 树遍历天然串行 | 同深度节点一次批处理，串行长度 ≈ 树深 $d$ |
+| **雅可比列直接构造** | 为单自由度关节构建完整 $6\times6$ 伴随浪费 | 用叉积直接写出 $J$ 的列 |
 
 加上 **Model（不可变）+ Data（可变工作区）** 模式（对齐 Pinocchio / MuJoCo）：模型只构建一次，工作区预分配，训练循环中反复复用。
 
@@ -131,10 +150,10 @@ Model + Data(max_batch_size)
 | 量 | 约定 |
 |----|------|
 | 四元数 | `[qw, qx, qy, qz]`（wxyz） |
-| 空间速度 | \(\phi=[v_x,v_y,v_z,\omega_x,\omega_y,\omega_z]^\top\)（先线后角） |
+| 空间速度 | $\phi=[v_x,v_y,v_z,\omega_x,\omega_y,\omega_z]^\top$（先线后角） |
 | SE(3) 复合 | 左乘：`T_child_world = T_parent_world @ T_pc` |
-| 浮基 \(q\) | `[tx,ty,tz, qw,qx,qy,qz, q_joints…]`，`nq=7+n_joints` |
-| 浮基 \(v\) | `[vx,vy,vz, wx,wy,wz, q̇_joints…]`，`nv=6+n_joints` |
+| 浮基 $q$ | `[tx,ty,tz, qw,qx,qy,qz, q_joints…]`，`nq=7+n_joints` |
+| 浮基 $v$ | `[vx,vy,vz, wx,wy,wz, q̇_joints…]`，`nv=6+n_joints` |
 
 ---
 
@@ -157,14 +176,14 @@ Model + Data(max_batch_size)
 
 | 库 | 优点 | 缺点 | 典型适用 |
 |----|------|------|----------|
-| **bard** | PyTorch 无缝；大批次 GPU；惰性缓存 + Rodrigues；可 `torch.compile` 运动学 | 无 IK；无接触/约束求解；ABA/RNEA 对 \(q\) 的梯度尚未全通 | RL 内环算子、可微辨识、批仿真侧车动力学 |
+| **bard** | PyTorch 无缝；大批次 GPU；惰性缓存 + Rodrigues；可 `torch.compile` 运动学 | 无 IK；无接触/约束求解；ABA/RNEA 对 $q$ 的梯度尚未全通 | RL 内环算子、可微辨识、批仿真侧车动力学 |
 | **Pinocchio** | 单构型极致性能；解析导数；生态成熟 | CPU 串行；难嵌入 GPU 训练 | 轨迹优化、MPC、离线分析 |
 | **pytorch_kinematics** | 轻量 FK/J；易用 | 无完整动力学 | 仅需运动学的学习任务 |
 | **ADAM** | 多后端；模块化动力学 | 大批次吞吐低于 bard（论文对比） | 需要 JAX/多后端统一抽象时 |
 | **MuJoCo MJX / Brax** | 端到端 GPU 仿真 | 单体仿真器，难抽出独立 RNEA/CRBA | 完整物理仿真训练 |
 | **GRiD** | 高性能 GPU 动力学 + 解析梯度 | 生成式 CUDA，集成成本高 | 固定机器人、极致吞吐 |
 
-**结论**：若你的瓶颈是「在 PyTorch RL/优化循环里对 \(B\gg1\) 个构型反复调用 FK/J/RNEA/CRBA/ABA」，优先选 bard；若需要接触动力学或完整仿真，用仿真器 + 需要时旁路调用 bard 算子。
+**结论**：若你的瓶颈是「在 PyTorch RL/优化循环里对 $B\gg1$ 个构型反复调用 FK/J/RNEA/CRBA/ABA」，优先选 bard；若需要接触动力学或完整仿真，用仿真器 + 需要时旁路调用 bard 算子。
 
 ---
 
@@ -173,7 +192,7 @@ Model + Data(max_batch_size)
 ### 适用
 
 - 大批次并行环境中的解析动力学（Isaac Lab 风格）
-- \(\partial M/\partial q\)、\(\partial \ddot q/\partial \tau\)、\(\partial \tau/\partial \ddot q\) 等支持的 autograd 路径（见 [08](08_performance_autograd.md)）
+- $\partial M/\partial q$、$\partial \ddot q/\partial \tau$、$\partial \tau/\partial \ddot q$ 等支持的 autograd 路径（见 [08](08_performance_autograd.md)）
 - 浮基四足/人形的 ID / FD / 质量矩阵
 - 与 Pinocchio float64 数值对齐的研究复现
 
@@ -181,7 +200,7 @@ Model + Data(max_batch_size)
 
 - 逆运动学求解
 - 接触、摩擦、闭合运动链约束
-- 需要 \(\partial(\mathrm{ABA})/\partial q\) 或 \(\partial(\mathrm{RNEA})/\partial q\) 的完整端到端（尚未支持）
+- 需要 $\partial(\mathrm{ABA})/\partial q$ 或 $\partial(\mathrm{RNEA})/\partial q$ 的完整端到端（尚未支持）
 - 把 URDF 的 floating/planar 关节当作一等公民（浮基靠 `floating_base=True` 合成）
 
 ---

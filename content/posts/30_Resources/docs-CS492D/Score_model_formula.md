@@ -7,6 +7,7 @@ authors: [Steven]
 tags: [CS492D]
 categories: [docs CS492D]
 series: [CS492D系列]
+description: Score 模型公式。
 ---
 
 

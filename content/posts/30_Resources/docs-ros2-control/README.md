@@ -1,3 +1,22 @@
+---
+title: "ros2_control 技术文档索引"
+subtitle: ""
+date: 2026-12-08T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "ros2_control 技术文档索引：架构、硬件/控制器接口、controller_manager 与工具链。"
+summary: "ros2_control 技术文档索引。"
+tags: [ros2-control, robots]
+categories: [docs ros2-control]
+series: [ros2-control-docs]
+weight: 0
+series_weight: 0
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # ros2_control 技术文档索引
 
 > 版本基准：本仓库 **6.8.0**（Rolling / Lyrical 主线）  
@@ -22,6 +41,9 @@
 | 8 | [测试资产与 Mock](./08-testing-and-mocks.md) | test_assets、hardware_interface_testing、Mock GenericSystem |
 | 9 | [核心概念深化](./09-concepts-rt-chaining-async.md) | 实时性、链式控制、异步更新、时钟、自省 |
 | 10 | [参考文献与术语表](./10-references-and-glossary.md) | 论文/博客/开源链接、术语速查 |
+| 实践 | [ros2_control 使用教程](./ros2_control使用教程.md) | RRBot 示例到自定义硬件接入（从 Inbox 归入） |
+
+相关笔记：[[DH参数到URDF转换与工具选择]] · [[franka_ros2 Humble Gazebo 与控制器验证指南]]
 
 ---
 
@@ -58,3 +80,24 @@ ros2_control (元包)
 - **对照**当前源码路径，便于代码导航。
 
 权威行为以源码与 [control.ros.org](https://control.ros.org/) 为准；若文档与源码冲突，以源码为准。
+
+
+---
+
+## Obsidian 双链索引
+
+> 供 Obsidian 图谱与反向链接；上方 Markdown 相对链保留（Hugo/GitHub 可读）。
+
+| 笔记 |
+|------|
+| [[01-architecture-overview]] |
+| [[02-hardware-interface]] |
+| [[03-controller-interface]] |
+| [[04-controller-manager]] |
+| [[05-joint-limits]] |
+| [[06-transmission-interface]] |
+| [[07-tools-cli-rqt]] |
+| [[08-testing-and-mocks]] |
+| [[09-concepts-rt-chaining-async]] |
+| [[10-references-and-glossary]] |
+| [[ros2_control使用教程]] |

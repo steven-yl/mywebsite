@@ -131,3 +131,26 @@ src/lerobot/
 | `docs/technical/` | **本系列**——架构、API、算法（面向开发者/研究者） |
 
 建议：**13（算法）+ 12（API）** 作进阶速查；**01–06** 作系统导读。
+
+
+---
+
+## Obsidian 双链索引
+
+> 供 Obsidian 图谱与反向链接；上方 Markdown 相对链保留（Hugo/GitHub 可读）。
+
+| 笔记 |
+|------|
+| [[01-architecture-overview]] |
+| [[02-core-types-and-config]] |
+| [[03-dataset-system]] |
+| [[04-processor-pipeline]] |
+| [[05-policies]] |
+| [[06-training-evaluation]] |
+| [[07-hardware-layer]] |
+| [[08-environments]] |
+| [[09-rollout-inference]] |
+| [[10-cli-reference]] |
+| [[11-advanced-modules]] |
+| [[12-core-api-reference]] |
+| [[13-algorithms-and-mathematics]] |

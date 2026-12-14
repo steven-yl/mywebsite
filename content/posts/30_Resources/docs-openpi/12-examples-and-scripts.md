@@ -144,7 +144,7 @@ uv run scripts/compute_norm_stats.py --config-name pi05_libero
 - `RemoveStrings`：去掉字符串字段（JAX 不支持）
 - `main(config_name, max_frames)`：遍历 + `RunningStats` 累计
 
-详见 [norm_stats.md](../norm_stats.md) 与 [05 数据管线](05-data-pipeline.md) §5.9。
+详见 [05 数据管线](05-data-pipeline.md) §5.9。
 
 ---
 
@@ -156,7 +156,7 @@ uv run scripts/compute_norm_stats.py --config-name pi05_libero
 | `serve_policy/Dockerfile` | 策略服务镜像 |
 | `install/install.sh` | 容器内依赖安装 |
 
-详见 [docker.md](../docker.md)。
+详见 [07 推理服务](07-inference-policy-serving.md)。
 
 ---
 

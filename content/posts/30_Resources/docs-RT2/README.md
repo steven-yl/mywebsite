@@ -101,3 +101,22 @@ RT-2/
 | 推理部署 | 多 TPU 云端服务 | 本地 PyTorch 前向传播 |
 
 本仓库提供 **RT-2 架构思想的简化 PyTorch 实现**，便于理解 VLA 范式与快速原型验证；生产级部署需参考论文中的完整训练与推理管线。
+
+
+---
+
+## Obsidian 双链索引
+
+> 供 Obsidian 图谱与反向链接；上方 Markdown 相对链保留（Hugo/GitHub 可读）。
+
+| 笔记 |
+|------|
+| [[00-overview]] |
+| [[01-vla-theory]] |
+| [[02-implementation]] |
+| [[03-vision-encoder]] |
+| [[04-decoder-autoregression]] |
+| [[05-action-tokenization]] |
+| [[06-training-datasets]] |
+| [[07-evaluation]] |
+| [[08-usage-api]] |

@@ -149,9 +149,9 @@ $$\text{pg\_token} = \text{vocab\_size} - 1 - 128 - \text{fast\_token}$$
 | **msgpack-numpy** | [github.com/lebedov/msgpack-numpy](https://github.com/lebedov/msgpack-numpy) | `msgpack_numpy.py`（安全子集，不回退 pickle） |
 
 用户向文档：
-- [远程推理](../remote_inference.md)
-- [归一化统计](../norm_stats.md)
-- [Docker 部署](../docker.md)
+- [远程推理](07-inference-policy-serving.md)
+- [归一化统计](05-data-pipeline.md)
+- [Docker 部署](07-inference-policy-serving.md)
 
 ---
 
@@ -182,7 +182,7 @@ $$\text{pg\_token} = \text{vocab\_size} - 1 - 128 - \text{fast\_token}$$
 1. [05 数据管线](05-data-pipeline.md) → [06 训练系统](06-training-system.md) → `examples/libero/README.md`
 
 **部署到真机**
-1. [07 推理服务](07-inference-policy-serving.md) → [08 客户端](08-client-runtime.md) → [remote_inference.md](../remote_inference.md)
+1. [07 推理服务（含 WebSocket 远程推理）](07-inference-policy-serving.md) → [08 客户端](08-client-runtime.md)
 
 **PyTorch 迁移**
 1. [09 PyTorch 实现](09-pytorch-implementation.md) → [gemma_pytorch_detailed.md](gemma_pytorch_detailed.md) → `examples/convert_jax_model_to_pytorch.py`

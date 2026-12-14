@@ -181,7 +181,7 @@ bash experiment/robotwin/start_robotwin_infer_and_eval.sh \
 
 ### 6.6.3 数据准备
 
-见 [experiment/robotwin/README.md](../experiment/robotwin/README.md)：HDF5 → LeRobot 转换。
+见 `experiment/robotwin/README.md`：HDF5 → LeRobot 转换。
 
 ---
 

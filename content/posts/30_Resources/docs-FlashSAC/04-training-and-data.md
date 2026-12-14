@@ -1,3 +1,22 @@
+---
+title: "4. 训练、回放、评估与配置"
+subtitle: ""
+date: 2026-09-16T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "FlashSAC 训练、回放、评估与配置。"
+summary: "FlashSAC 训练、回放、评估与配置。"
+tags: [FlashSAC, RL, robots]
+categories: [docs FlashSAC]
+series: [flashsac-docs]
+weight: 4
+series_weight: 4
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 4. 训练、回放、评估与配置
 
 [上一章：实现](03-implementation.md) · [返回索引](README.md) · [下一章：环境](05-environments.md)

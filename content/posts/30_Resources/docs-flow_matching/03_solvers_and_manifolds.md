@@ -1,6 +1,25 @@
+---
+title: "求解器、似然与流形"
+subtitle: ""
+date: 2026-09-16T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "docs-flow_matching 求解器、似然与流形。"
+summary: "docs-flow_matching 求解器、似然与流形。"
+tags: [flow matching, tutorial]
+categories: [docs flow_matching]
+series: [flow-matching-docs]
+weight: 3
+series_weight: 3
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 求解器、似然与流形
 
-> [返回文档索引](../TECHNICAL_INDEX.md)
+> [返回文档索引](README.md)
 
 ## 本章索引
 

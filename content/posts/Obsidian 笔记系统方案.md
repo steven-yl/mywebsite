@@ -1,3 +1,22 @@
+---
+title: "Obsidian 笔记系统方案"
+subtitle: ""
+date: 2026-09-16T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "Obsidian 笔记系统的目录结构、插件清单、模板与日常流程方案。"
+summary: "Obsidian 笔记系统的目录、插件、模板与流程方案。"
+tags: [Obsidian, 方案]
+categories: [工具]
+series: []
+weight: 0
+series_weight: 0
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 
 
 
@@ -42,51 +61,29 @@ MyNotes/                     # 你的 Obsidian 仓库根目录
 
 ### ✅ 核心插件（Obsidian 自带，务必开启）
 | 插件 | 作用 |
-$$
 |------|------|
-$$
 | 模板 | 插入预定义模板（配合 `99 Templates` 文件夹） |
 | 标签面板 | 查看所有标签，辅助分类 |
 | 大纲 | 快速跳转标题 |
 | 星标 | 常用笔记或文件夹置顶 |
-$$
 | 搜索 | 全局搜索 + 搜索语法 |
-$$
+
 ### ⭐ 必装社区插件（提升体验）
 | 插件 | 功能 | 备注 |
-$$
 |------|------|------|
-$$
-$$
 | **Dataview** | 自动查询生成列表/表格 | 核心工具（下面有示例） |
-$$
-$$
 | **Templater** | 动态模板（可执行 JS） | 替代自带模板，更强大 |
-$$
-$$
 | **Calendar** | 在侧边栏显示日历，点击创建日记 | 配合日记模板 |
-$$
-$$
 | **Excalidraw** | 绘图工具 | 适合流程图、概念图 |
-$$
-$$
 | **QuickAdd** | 快速捕获并执行动作（如带标签的新笔记） | 极大提升输入速度 |
-$$
+
 ### 🚀 AI 集成插件（按需选择）
 | 场景 | 推荐插件 | 配置要点 |
-$$
 |------|----------|----------|
-$$
-$$
 | 日常写作辅助 | **Copilot** | 自定义模型指向 DeepSeek API（便宜） |
-$$
 | 批量处理笔记 | **Claudian** + MCP | 需配置 DeepSeek 兼容 API 和 MCP 服务器 |
-$$
 | 语义搜索/问答 | **Smart Connections** | 本地嵌入模型，不依赖外部 API |
-$$
-$$
 | 代码或技术笔记 | **Cursor 直接打开仓库** | 利用 Cursor 的 Composer 修改笔记 |
-$$
 ---
 
 ## 📝 三、简单 Dataview 查询示例
@@ -100,9 +97,7 @@ FROM "10 Projects"
 WHERE due AND !completed
 SORT due ASC
 ```
-$$
 *前提：你需要在笔记 frontmatter 中添加 `due:` 和 `completed:` 字段。*
-$$
 ### 2️⃣ 最近一周的收件箱内容
 ```dataview
 LIST file.link
@@ -179,21 +174,9 @@ tags: [project]
 ---
 
 ## 🧠 五、完整起步建议（一周行动清单）
-$$
 1. **第1天**：按上面的文件夹结构建好目录，开启核心插件，安装 Dataview 和 Templater。
-$$
-$$
 2. **第2-3天**：只做一件事——看到任何东西都记到 `00 Inbox`，不整理。
-$$
-$$
 3. **第4天**：每天结束时花10分钟，将 Inbox 笔记移入 `10/20/30` 对应的文件夹，并加上 `[[]]` 链接。
-$$
-$$
 4. **第5天**：设置一个模板（比如 Daily），开始用 `Ctrl/Cmd + N` 快速创建笔记。
-$$
-$$
 5. **第6-7天**：尝试写一个 Dataview 查询（比如上面的孤岛笔记查询），看看哪些笔记是孤岛，补充链接。
-$$
-$$
 当这个基础流程跑顺后，你可以再逐步引入 AI 插件。如果需要的话，我可以帮你写一个 **QuickAdd 脚本** 实现“一键捕获 + 自动打标签”，或者根据你的笔记量设计更精细的 Dataview 看板。
-$$

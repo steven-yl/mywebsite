@@ -21,8 +21,8 @@ featuredImagePreview: ""
 
 本章汇总 LingBot-VLA 2.0 的 YAML 配置体系、真机与仿真差异、以及关键参数速查。
 
-> 完整字段表见 [config/lingbotvla_config_doc.md](./config/lingbotvla_config_doc.md)  
-> 实操指南见 [configs/vla/Training_Config.md](../configs/vla/Training_Config.md)
+> 完整字段表见 `config/lingbotvla_config_doc.md`  
+> 实操指南见 `configs/vla/Training_Config.md`
 
 ---
 

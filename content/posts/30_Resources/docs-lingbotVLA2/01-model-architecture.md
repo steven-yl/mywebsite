@@ -146,12 +146,12 @@ v2.0 在 Expert 的 **全部 36 层 FFN** 使用 **Token-level Sparse MoE**：
 
 ### 1.4.2 MoE 前向（概念）
 
-对每个 suffix token 的 hidden state \(h\)：
+对每个 suffix token 的 hidden state $h$：
 
-1. **Router**：\(g = \text{sigmoid}(W_g h)\)，取 top-4 专家
-2. **Routed Experts**：\(y_{\text{routed}} = \sum_{i \in \text{top-k}} g_i \cdot \text{FFN}_i(h)\)
-3. **Shared Expert**：\(y_{\text{shared}} = \text{FFN}_{\text{shared}}(h)\)（始终激活）
-4. **输出**：\(y = y_{\text{routed}} + y_{\text{shared}}\)
+1. **Router**：$g = \text{sigmoid}(W_g h)$，取 top-4 专家
+2. **Routed Experts**：$y_{\text{routed}} = \sum_{i \in \text{top-k}} g_i \cdot \text{FFN}_i(h)$
+3. **Shared Expert**：$y_{\text{shared}} = \text{FFN}_{\text{shared}}(h)$（始终激活）
+4. **输出**：$y = y_{\text{routed}} + y_{\text{shared}}$
 
 实现：`Qwen2TokenMoeBlock` + `Qwen2FusedExperts`（Group GEMM 融合）
 
@@ -172,10 +172,10 @@ MoE 常见问题：部分专家过载、部分「死亡」。本仓库采用：
 
 ### 1.4.4 AdaNorm 与时间条件
 
-Flow Matching 需要在不同噪声时间步 \(t\) 产生不同预测。`adanorm_time=true` 时：
+Flow Matching 需要在不同噪声时间步 $t$ 产生不同预测。`adanorm_time=true` 时：
 
 - 正弦时间嵌入经 MLP 得到条件向量 `cond`
-- 各层 RMSNorm 替换为 AdaRMSNorm：\(\hat{h} = (1+\gamma(\text{cond})) \cdot \text{RMSNorm}(h) + \beta(\text{cond})\)
+- 各层 RMSNorm 替换为 AdaRMSNorm：$\hat{h} = (1+\gamma(\text{cond})) \cdot \text{RMSNorm}(h) + \beta(\text{cond})$
 
 ```python
 # modeling_lingbot_vla.py - AdaRMSNorm

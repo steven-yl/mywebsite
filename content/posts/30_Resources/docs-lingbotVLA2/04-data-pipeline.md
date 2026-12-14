@@ -108,7 +108,7 @@ norm_stats: assets/norm_stats/robotwin.json
 
 **`subtract_state`**：
 
-- `True`：动作变为 \(a' = a - s\)（相对增量），适合真机臂关节控制
+- `True`：动作变为 $a' = a - s$（相对增量），适合真机臂关节控制
 - `False`：学习绝对动作，RoboTwin 仿真默认
 
 ### 4.2.2 VLA Training Config
@@ -183,12 +183,12 @@ data:
 
 | 类型 | 公式 | 适用场景 |
 |------|------|----------|
-| `meanstd` | \((x - \mu) / \sigma\) | 真机，近似高斯 |
-| `bounds_99` | 线性缩放到 \([-1,1]\)（1%/99% 分位） | 仿真 |
+| `meanstd` | $(x - \mu) / \sigma$ | 真机，近似高斯 |
+| `bounds_99` | 线性缩放到 $[-1,1]$（1%/99% 分位） | 仿真 |
 | `bounds_99_woclip` | 同 bounds_99，不裁剪越界值 | RoboTwin 默认 |
 | `bounds_98` | 2%/98% 分位 | 更保守 |
 | `minmax` | 按 min/max 缩放 | 有界动作 |
-| `sincos` | 角度 → \((\cos\theta, \sin\theta)\) | 旋转关节（`state_norm_type`） |
+| `sincos` | 角度 → $(\cos\theta, \sin\theta)$ | 旋转关节（`state_norm_type`） |
 | `identity` | 不变换 | 已预处理数据 |
 
 ### 4.4.2 计算 Norm Stats
@@ -267,9 +267,9 @@ data:
 
 ### 4.6.1 `__getitem__` 步骤
 
-1. 随机选择 episode 与时间索引 \(t\)
-2. 读取 \(t\) 时刻各相机帧 → 当前图像
-3. 若 `use_future_image`：读取 \(t + \Delta\) 未来帧
+1. 随机选择 episode 与时间索引 $t$
+2. 读取 $t$ 时刻各相机帧 → 当前图像
+3. 若 `use_future_image`：读取 $t + \Delta$ 未来帧
 4. 读取 `state[t]`
 5. 读取 `action[t : t+chunk_size]`，不足则 padding + `action_is_pad`
 6. 读取 `task` 或 `subtask` 作为语言（由 `prompt_type` 控制）
@@ -338,8 +338,8 @@ print("Task:", sample.get("task", "N/A"))
 | 资源 | 链接 |
 |------|------|
 | LeRobot 官方 | [GitHub](https://github.com/huggingface/lerobot) |
-| 本仓库自定义数据指南 | [lingbotvla/data/vla_data/README.md](../lingbotvla/data/vla_data/README.md) |
-| RoboTwin 数据准备 | [experiment/robotwin/README.md](../experiment/robotwin/README.md) |
+| 本仓库自定义数据指南 | `lingbotvla/data/vla_data/README.md` |
+| RoboTwin 数据准备 | `experiment/robotwin/README.md` |
 | 真机 robot config 示例 | [configs/robot_configs/agilex_cobot_magic.yaml](../configs/robot_configs/agilex_cobot_magic.yaml) |
 
 ---

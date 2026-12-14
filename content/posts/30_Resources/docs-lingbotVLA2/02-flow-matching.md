@@ -25,15 +25,15 @@ featuredImagePreview: ""
 
 ## 2.1 问题定义
 
-给定观测 \(o_t\)（图像、状态、语言），学习条件分布：
+给定观测 $o_t$（图像、状态、语言），学习条件分布：
 
-\[
+$$
 p(a_{t:t+H} \mid o_t)
-\]
+$$
 
-其中 \(a_{t:t+H}\) 为长度 \(H\) 的动作 chunk（默认 \(H=50\)），每步动作 \(a \in \mathbb{R}^{55}\)。
+其中 $a_{t:t+H}$ 为长度 $H$ 的动作 chunk（默认 $H=50$），每步动作 $a \in \mathbb{R}^{55}$。
 
-**模仿学习（Behavior Cloning）** 直接回归 \( \hat{a} = f_\theta(o) \)，但对多模态分布（同一观测对应多种合理动作）建模困难。**生成式方法**（Diffusion、Flow Matching）通过随机性覆盖多模态。
+**模仿学习（Behavior Cloning）** 直接回归 $ \hat{a} = f_\theta(o) $，但对多模态分布（同一观测对应多种合理动作）建模困难。**生成式方法**（Diffusion、Flow Matching）通过随机性覆盖多模态。
 
 ---
 
@@ -41,13 +41,13 @@ p(a_{t:t+H} \mid o_t)
 
 ### 2.2.1 连续归一化流（CNF）
 
-Flow Matching 学习一个时变向量场 \(v_\theta(x, t)\)，使得从简单先验 \(p_1\)（如标准高斯）到数据分布 \(p_0\) 的 ODE：
+Flow Matching 学习一个时变向量场 $v_\theta(x, t)$，使得从简单先验 $p_1$（如标准高斯）到数据分布 $p_0$ 的 ODE：
 
-\[
+$$
 \frac{dx}{dt} = v_\theta(x, t), \quad t \in [0, 1]
-\]
+$$
 
-将 \(t=1\) 处的噪声 \(x_1 \sim \mathcal{N}(0, I)\) 沿场积分到 \(t=0\) 即得动作样本。
+将 $t=1$ 处的噪声 $x_1 \sim \mathcal{N}(0, I)$ 沿场积分到 $t=0$ 即得动作样本。
 
 ### 2.2.2 条件线性插值路径
 
@@ -55,39 +55,39 @@ Flow Matching 学习一个时变向量场 \(v_\theta(x, t)\)，使得从简单�
 
 **训练时采样：**
 
-\[
+$$
 \epsilon \sim \mathcal{N}(0, I), \quad t \sim \text{Beta}(1.5, 1.0)
-\]
+$$
 
-\[
+$$
 t' = 0.001 + 0.999 \cdot t \quad \text{（避免边界数值问题）}
-\]
+$$
 
-\[
+$$
 x_t = t' \cdot \epsilon + (1 - t') \cdot a
-\]
+$$
 
-\[
+$$
 u_t = \epsilon - a \quad \text{（目标速度场，常数于该直线路径）}
-\]
+$$
 
-**直觉**：\(t'=0\) 时 \(x_t = a\)（干净动作），\(t'=1\) 时 \(x_t = \epsilon\)（纯噪声）。速度场指向「从数据走向噪声」的方向。
+**直觉**：$t'=0$ 时 $x_t = a$（干净动作），$t'=1$ 时 $x_t = \epsilon$（纯噪声）。速度场指向「从数据走向噪声」的方向。
 
 ### 2.2.3 训练损失
 
-模型 \(v_\theta(x_t, t, o)\) 预测速度，损失为：
+模型 $v_\theta(x_t, t, o)$ 预测速度，损失为：
 
 **MSE（`loss_type: fm`）：**
 
-\[
+$$
 \mathcal{L}_{\text{FM}} = \mathbb{E}_{a,\epsilon,t} \left[ \| v_\theta(x_t, t, o) - u_t \|_2^2 \right]
-\]
+$$
 
 **L1（`loss_type: L1_fm`，RoboTwin 常用）：**
 
-\[
+$$
 \mathcal{L}_{\text{L1-FM}} = \mathbb{E} \left[ \| v_\theta - u_t \|_1 \right]
-\]
+$$
 
 对无效关节维度，通过 `joint_mask` 屏蔽：
 
@@ -133,7 +133,7 @@ def sample_time(self, bsize, device):
     return time.to(dtype=torch.float32, device=device)
 ```
 
-**为何 Beta(1.5, 1)**：偏向较大 \(t\)（更多噪声），使模型更多练习「从强噪声恢复」，提升推理鲁棒性。
+**为何 Beta(1.5, 1)**：偏向较大 $t$（更多噪声），使模型更多练习「从强噪声恢复」，提升推理鲁棒性。
 
 ### 2.3.3 时间嵌入
 
@@ -143,7 +143,7 @@ def create_sinusoidal_pos_embedding(timestep, dimension, min_period=4e-3, max_pe
     # timestep ∈ [0, 1] 映射到不同频率的 sin/cos
 ```
 
-`min_period=4e-3, max_period=4.0` 控制对 \(t\) 的敏感度范围。
+`min_period=4e-3, max_period=4.0` 控制对 $t$ 的敏感度范围。
 
 ---
 
@@ -151,15 +151,15 @@ def create_sinusoidal_pos_embedding(timestep, dimension, min_period=4e-3, max_pe
 
 ### 2.4.1 算法
 
-从 \(t=1\)（纯噪声）出发，固定步长 Euler 积分至 \(t=0\)：
+从 $t=1$（纯噪声）出发，固定步长 Euler 积分至 $t=0$：
 
-\[
+$$
 \Delta t = -\frac{1}{N_{\text{steps}}}, \quad N_{\text{steps}} = 10 \text{（默认）}
-\]
+$$
 
-\[
+$$
 x_{t+\Delta t} = x_t + \Delta t \cdot v_\theta(x_t, t, o)
-\]
+$$
 
 循环条件：`while time >= -dt / 2`（共执行 10 次）。
 
@@ -203,9 +203,9 @@ return x_t  # 去噪后的动作 chunk
 
 | 方面 | DDPM | Flow Matching（本仓库） |
 |------|------|-------------------------|
-| 前向过程 | 马尔可夫噪声调度 \(q(x_t\|x_0)\) | 确定性线性插值 |
-| 训练目标 | 预测噪声 \(\epsilon\) 或 \(x_0\) | 预测速度 \(v = \epsilon - x\) |
-| 时间变量 | 离散 \(t \in \{1,\ldots,T\}\) | 连续 \(t \in [0,1]\) |
+| 前向过程 | 马尔可夫噪声调度 $q(x_t\|x_0)$ | 确定性线性插值 |
+| 训练目标 | 预测噪声 $\epsilon$ 或 $x_0$ | 预测速度 $v = \epsilon - x$ |
+| 时间变量 | 离散 $t \in \{1,\ldots,T\}$ | 连续 $t \in [0,1]$ |
 | 推理 | DDIM/DDPM 采样，步数敏感 | Euler ODE，默认 10 步 |
 | 调度器 | 需要 `FlowMatchScheduler` 等 | 均匀步长即可 |
 | 代码路径 | `schedulers/flow_match.py`（部分遗留） | 主路径在 `modeling_*.py` 内联 |
@@ -218,21 +218,21 @@ return x_t  # 去噪后的动作 chunk
 
 ### 2.6.1 直线路径下的速度场
 
-设 \(x_t = (1-t)a + t\epsilon\)，对 \(t\) 求导：
+设 $x_t = (1-t)a + t\epsilon$，对 $t$ 求导：
 
-\[
+$$
 \frac{dx}{dt} = \epsilon - a = u_t
-\]
+$$
 
-该速度场与 \(x_t\) 无关（**常数场**），但神经网络仍需条件于 \(o\) 以生成正确的 \(v_\theta \approx u_t\)。
+该速度场与 $x_t$ 无关（**常数场**），但神经网络仍需条件于 $o$ 以生成正确的 $v_\theta \approx u_t$。
 
 ### 2.6.2 与 Score Matching 的关系
 
 在特定参数化下，Flow Matching 与 denoising score matching 等价。速度场与 score 的关系：
 
-\[
+$$
 v(x, t) = \sigma_t' \cdot s(x, t) + \frac{\sigma_t'}{\sigma_t}(x - \mu_t)
-\]
+$$
 
 本仓库采用 OT 直线路径，实现更简洁。
 
@@ -320,6 +320,6 @@ with torch.no_grad():
 
 | 本文档 | 其他章节 |
 |--------|----------|
-| 动作生成数学与算法 | 模型如何实现条件 \(v_\theta\) → [01-model-architecture.md](./01-model-architecture.md) |
+| 动作生成数学与算法 | 模型如何实现条件 $v_\theta$ → [01-model-architecture.md](./01-model-architecture.md) |
 | 训练循环如何调用 forward | [05-training-system.md](./05-training-system.md) |
 | 部署时 `sample_actions` | [06-inference-deployment.md](./06-inference-deployment.md) |

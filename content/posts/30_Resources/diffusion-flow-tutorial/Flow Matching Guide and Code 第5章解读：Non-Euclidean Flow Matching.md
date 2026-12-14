@@ -198,7 +198,7 @@ $$
 | 速度场     |$u_t(x)\in\mathbb{R}^d$                        |$u_t(x)\in T_x M$                                   |
 | 守恒律     | 连续性方程$\partial_t p_t + \nabla\cdot(p_t u_t)=0$| 黎曼连续性方程$\partial_t p_t + \mathrm{div}_g(p_t u_t)=0$|
 | 条件流典型选择 | 直线$(1-t)x_0+tx_1$                             | 测地线$\exp_{x_0}(\kappa(t)\log_{x_0}(x_1))$          |
-| 损失      | CFM，Bregman 在$\mathbb{R}^d$                   | RCFM，Bregman 在$T_x M$（如$|\cdot|_g^2$）                |
+| 损失      | CFM，Bregman 在$\mathbb{R}^d$                   | RCFM，Bregman 在$T_x M$（如$\vert \cdot\vert _g^2$）                |
 | 边际化     | 定理 3                                          | 定理 10（流形边际化技巧）                                     |
 
 

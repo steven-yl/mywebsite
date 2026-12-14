@@ -1,3 +1,22 @@
+---
+title: "6. 完整模块与 API 清单"
+subtitle: ""
+date: 2026-09-16T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "FlashSAC 完整模块与 API 清单。"
+summary: "FlashSAC 完整模块与 API 清单。"
+tags: [FlashSAC, RL, robots]
+categories: [docs FlashSAC]
+series: [flashsac-docs]
+weight: 6
+series_weight: 6
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 6. 完整模块与 API 清单
 
 [上一章：环境](05-environments.md) · [返回索引](README.md) · [下一章：参考资料](07-references.md)

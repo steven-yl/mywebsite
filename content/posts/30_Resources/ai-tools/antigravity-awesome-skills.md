@@ -17,7 +17,9 @@ hiddenFromSearch: false
 featuredImage: ""
 featuredImagePreview: ""
 
-summary: "本文汇总并分类仓库 https://github.com/sickn33/antigravity-awesome-skills.git 所有技能，涵盖架构、开发、自动化等，方便查找与筛选。"
+summary: "本文汇总并分类仓库 https://github.com/sickn33/antigravity-awesome-skills.git
+  所有技能，涵盖架构、开发、自动化等，方便查找与筛选。"
+description: antigravity-awesome-skills 使用说明。
 ---
 
 
@@ -760,7 +762,7 @@ summary: "本文汇总并分类仓库 https://github.com/sickn33/antigravity-awe
 | `langfuse` | Langfuse 专家——开源 LLM 可观测平台。涵盖追踪、提示管理、评估、数据集以及与 LangChain、LlamaIndex、OpenAI 的集成。调试与优化 LLM 应用时必备。 | langfuse | langfuse, open, source, llm, observability, platform, covers, tracing, prompt, evaluation, datasets, integration |
 | `linux-troubleshooting` | Linux 系统排错工作流：诊断并解决系统问题、性能问题与服务故障。 | linux, troubleshooting | linux, troubleshooting, diagnosing, resolving, issues, performance, problems, failures |
 | `llm-app-patterns` | 构建 LLM 应用的生产级模式。涵盖 RAG 管道、智能体架构、提示 IDE 与 LLMOps 监控。在设计 AI 应用、实现 RAG、构建智能体时使用。 | llm, app | llm, app, building, applications, covers, rag, pipelines, agent, architectures, prompt, ides, llmops |
-| `machine-learning-ops-ml-pipeline` | 设计并实现完整 ML 管道：$ARGUMENTS。 | machine, learning, ops, ml, pipeline | machine, learning, ops, ml, pipeline, complete, arguments |
+| `machine-learning-ops-ml-pipeline` | 设计并实现完整 ML 管道：\$ARGUMENTS。 | machine, learning, ops, ml, pipeline | machine, learning, ops, ml, pipeline, complete, arguments |
 | `manifest` | 为智能体安装并配置 Manifest 可观测性插件。在搭建遥测、配置 API 密钥或排查插件问题时使用。 | manifest | manifest, install, configure, observability, plugin, agents, setting, up, telemetry, configuring, api, keys |
 | `microservices-patterns` | 设计微服务架构：服务边界、事件驱动通信与弹性模式。在构建分布式系统、拆分单体或实现微服务时使用。 | microservices | microservices, architectures, boundaries, event, driven, communication, resilience, building, distributed, decomposing, monoliths, implementing |
 | `ml-engineer` | 使用 PyTorch 2.x、TensorFlow 与现代 ML 框架构建生产 ML 系统。实现模型服务、特征工程、A/B 测试与监控。适用于 ML 模型部署、推理优化等。 | ml | ml, engineer, pytorch, tensorflow, frameworks, implements, model, serving, feature, engineering, testing, monitoring |

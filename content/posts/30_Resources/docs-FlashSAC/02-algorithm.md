@@ -1,3 +1,22 @@
+---
+title: "2. FlashSAC 算法原理与推导"
+subtitle: ""
+date: 2026-09-16T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "FlashSAC 算法原理与推导。"
+summary: "FlashSAC 算法原理与推导。"
+tags: [FlashSAC, RL, robots]
+categories: [docs FlashSAC]
+series: [flashsac-docs]
+weight: 2
+series_weight: 2
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 2. FlashSAC 算法原理与推导
 
 [上一章：总览](01-overview.md) · [返回索引](README.md) · [下一章：实现](03-implementation.md)

@@ -316,7 +316,7 @@ $$
 | 指标 | 公式 | 目标 |
 |------|------|------|
 | Action Token Accuracy | $\text{Acc} = \frac{\text{correct tokens}}{\text{total action tokens}}$ | >90% (微调) |
-| L1 Loss | $\text{L1} = \frac{1}{D}\sum |a - \hat{a}|$ | <0.05 (normalized) |
+| L1 Loss | $\text{L1} = \frac{1}{D}\sum \vert a - \hat{a}\vert $ | <0.05 (normalized) |
 
 **注意**：高 training accuracy 不保证高 eval success rate。务必做 sanity check（见 05 章）。
 

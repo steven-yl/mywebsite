@@ -19,7 +19,7 @@ featuredImagePreview: ""
 
 # MimicKit 技术文档索引
 
-> 本文档集对 [MimicKit](https://arxiv.org/abs/2510.13794) 项目进行系统性技术解读，从总体架构到各模块函数级说明，覆盖全部 7 种运动模仿算法。原有 `README_*.md` 快速入门文档仍保留，本系列侧重原理、实现与速查。
+> 本文档集对 [MimicKit](https://arxiv.org/abs/2510.13794) 项目进行系统性技术解读，从总体架构到各模块函数级说明，覆盖全部 7 种运动模仿算法。各算法的命令行快速入门已并入对应算法章节，本系列侧重原理、实现与速查。
 
 ---
 
@@ -38,6 +38,7 @@ docs/
 ├── 08-algorithm-awr.md
 ├── 09-algorithm-amp.md
 ├── 10-algorithm-ase.md
+├── 10-algorithm-ase-latent-z-design.md  # ASE 潜变量 z 设计专题
 ├── 11-algorithm-add.md
 ├── 12-algorithm-lcp.md
 ├── 13-algorithm-smp.md
@@ -84,6 +85,7 @@ docs/
 | [08-algorithm-awr](08-algorithm-awr.md) | AWR | `AWRAgent` | 优势加权回归（离策略 Actor 更新） |
 | [09-algorithm-amp](09-algorithm-amp.md) | AMP | `AMPAgent` | 对抗运动先验判别器奖励 |
 | [10-algorithm-ase](10-algorithm-ase.md) | ASE | `ASEAgent` | 潜变量技能嵌入 + 多样性损失 |
+| [10-algorithm-ase-latent-z-design](10-algorithm-ase-latent-z-design.md) | ASE 潜变量专题 | — | z 的维度、正则与收敛性设计取舍 |
 | [11-algorithm-add](11-algorithm-add.md) | ADD | `ADDAgent` | 差分判别器（观测差分而非绝对观测） |
 | [12-algorithm-lcp](12-algorithm-lcp.md) | LCP | `LCPAgent` | Lipschitz 约束平滑策略 |
 | [13-algorithm-smp](13-algorithm-smp.md) | SMP | `SMPAgent` | 分数匹配扩散先验 + GSI 状态初始化 |
@@ -128,12 +130,37 @@ mimickit/
 
 ## 原有快速入门文档
 
-以下文档侧重命令行用法，本技术文档集在其基础上补充原理与实现细节：
+各算法章节（原理、实现与命令行用法）：
 
-- [README_DeepMimic.md](README_DeepMimic.md)
-- [README_AMP.md](README_AMP.md)
-- [README_AWR.md](README_AWR.md)
-- [README_ASE.md](README_ASE.md)
-- [README_ADD.md](README_ADD.md)
-- [README_LCP.md](README_LCP.md)
-- [README_SMP.md](README_SMP.md)
+- [[第七章：DeepMimic + PPO 算法]]
+- [[第九章：AMP 算法]]
+- [[第八章：AWR 算法]]
+- [[第十章：ASE 算法]]
+- [[第十一章：ADD 算法]]
+- [[第十二章：LCP 算法]]
+- [[第十三章：SMP 算法]]
+
+
+---
+
+## Obsidian 双链索引
+
+> 供 Obsidian 图谱与反向链接；上方 Markdown 相对链保留（Hugo/GitHub 可读）。
+
+| 笔记 |
+|------|
+| [[01-architecture-overview]] |
+| [[02-config-and-workflow]] |
+| [[03-animation-module]] |
+| [[04-physics-engines]] |
+| [[05-environments]] |
+| [[06-learning-core]] |
+| [[07-algorithm-deepmimic-ppo]] |
+| [[08-algorithm-awr]] |
+| [[09-algorithm-amp]] |
+| [[10-algorithm-ase]] |
+| [[10-algorithm-ase-latent-z-design]] |
+| [[11-algorithm-add]] |
+| [[12-algorithm-lcp]] |
+| [[13-algorithm-smp]] |
+| [[14-tools-and-data]] |

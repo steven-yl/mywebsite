@@ -1,3 +1,22 @@
+---
+title: "8. 测试资产、Mock 与硬件测试包"
+subtitle: ""
+date: 2026-12-08T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "ros2_control 测试资产、Mock 与硬件测试包。"
+summary: "ros2_control 测试资产、Mock 与硬件测试包。"
+tags: [ros2-control, robots]
+categories: [docs ros2-control]
+series: [ros2-control-docs]
+weight: 8
+series_weight: 8
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 8. 测试资产、Mock 与硬件测试包
 
 ## 8.1 章节目标

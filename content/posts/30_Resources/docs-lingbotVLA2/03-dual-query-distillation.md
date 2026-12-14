@@ -130,7 +130,7 @@ morgbd_model = v2_morgbd.from_pretrained(config['depth']['morgbd_path'])  # 冻�
 # 3. 返回对齐目标 tensor，供 depth_emb_forward 计算 MSE
 ```
 
-**未来帧来源**：`data.use_future_image=true` 时，数据加载器读取 \(t + \Delta t\) 时刻图像（由 `effective_fps` 控制间隔）。
+**未来帧来源**：`data.use_future_image=true` 时，数据加载器读取 $t + \Delta t$ 时刻图像（由 `effective_fps` 控制间隔）。
 
 ### 3.3.3 梯度阻断
 
@@ -174,10 +174,10 @@ video:
 
 | 类型 | 配置 | 公式 |
 |------|------|------|
-| Patch MSE | `use_patch_loss: true` | \(\| \hat{P} - P_{\text{DINO}} \|_2^2\) |
+| Patch MSE | `use_patch_loss: true` | $\| \hat{P} - P_{\text{DINO}} \|_2^2$ |
 | Current patch | `use_current_patch_loss: true` | 当前帧 patch 对齐 |
 | CLS MSE | `use_cls_loss: true` | 全局 token 对齐 |
-| Cosine | `use_cosine_loss: true` | \(1 - \cos(\hat{f}, f)\) |
+| Cosine | `use_cosine_loss: true` | $1 - \cos(\hat{f}, f)$ |
 
 默认以 **MSE patch loss** 为主（`use_mse_loss: true`）。
 
@@ -196,16 +196,16 @@ video:
 
 训练总损失（概念）：
 
-\[
+$$
 \mathcal{L} = \mathcal{L}_{\text{FM}} + \lambda_d \mathcal{L}_{\text{depth}} + \lambda_{fd} \mathcal{L}_{\text{fut-depth}} + \lambda_v \mathcal{L}_{\text{video}} + \mathcal{L}_{\text{MoE-aux}}
-\]
+$$
 
 | 项 | 典型系数 |
 |----|----------|
-| \(\mathcal{L}_{\text{FM}}\) | 1.0 |
-| \(\mathcal{L}_{\text{depth}}\) | 0.004 |
-| \(\mathcal{L}_{\text{fut-depth}}\) | 0.004 |
-| \(\mathcal{L}_{\text{video}}\) | 0.004 |
+| $\mathcal{L}_{\text{FM}}$ | 1.0 |
+| $\mathcal{L}_{\text{depth}}$ | 0.004 |
+| $\mathcal{L}_{\text{fut-depth}}$ | 0.004 |
+| $\mathcal{L}_{\text{video}}$ | 0.004 |
 | MoE z-loss | 1e-4 |
 | Sequence-wise balance | 1e-3 |
 

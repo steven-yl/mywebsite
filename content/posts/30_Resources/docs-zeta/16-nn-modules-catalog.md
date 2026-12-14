@@ -293,7 +293,7 @@ $$\mathcal{L}_{\text{FM}} = \mathbb{E}_{t, x_0, \epsilon}\left[\| v_\theta(x_t, 
 
 ### ether
 
-- **Ether**: **Algorithmic Pseudocode for MMOLF**:  1. **Inputs**:     - \( y_{pred} \) (Predicted values from the model)     - \( y_
+- **Ether**: **Algorithmic Pseudocode for MMOLF**:  1. **Inputs**:     - $ y_{pred} $ (Predicted values from the model)     - $ y_
   - methods: forward
 
 ### evlm_xattn

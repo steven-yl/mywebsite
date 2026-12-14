@@ -1,6 +1,25 @@
+---
+title: "总体架构与阅读地图"
+subtitle: ""
+date: 2026-09-16T00:00:00+08:00
+draft: false
+authors: [Steven]
+description: "docs-flow_matching 总体架构与阅读地图。"
+summary: "docs-flow_matching 总体架构与阅读地图。"
+tags: [flow matching, tutorial]
+categories: [docs flow_matching]
+series: [flow-matching-docs]
+weight: 1
+series_weight: 1
+hiddenFromHomePage: false
+hiddenFromSearch: false
+featuredImage: ""
+featuredImagePreview: ""
+---
+
 # 总体架构与阅读地图
 
-> [返回文档索引](../TECHNICAL_INDEX.md)
+> [返回文档索引](README.md)
 
 ## 本章索引
 
